@@ -16,7 +16,7 @@ import type { User } from '~/pages/Onboarding/interface';
 export default class AuthService {
   static auth = getAuth();
 
-  static setSignInType = (type: number) => {
+  static setSignInType = (type: LOGIN) => {
     localStorage.setItem('signInType', type.toString());
   };
 
