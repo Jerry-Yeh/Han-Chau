@@ -19,11 +19,13 @@ const usePlanList = () => {
   const updatePlanList = useCallback(async () => {
     if (user.id) {
       dispatch({ type: 'loading/setShow', payload: true });
-      const data = await ExerciseService.queryPlanList(user.id);
-
-      setPlanList(data.map((item) => ExerciseService.transPlanFromRawData(item)));
-      send('SUCCESS');
-      dispatch({ type: 'loading/setShow', payload: false });
+      try {
+        const data = await ExerciseService.queryPlanList(user.id);
+        setPlanList(data.map((item) => ExerciseService.transPlanFromRawData(item)));
+        send('SUCCESS');
+      } finally {
+        dispatch({ type: 'loading/setShow', payload: false });
+      }
     }
   }, [user.id, dispatch, send]);
 
