@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { onAuthStateChanged } from 'firebase/auth';
 import { useTranslation } from 'react-i18next';
 import { useAppDispatch } from '~/store/hook';
 
@@ -43,6 +44,14 @@ const Done: React.FC<Props> = () => {
     navigate('/onboarding');
   };
 
+  const handleGoogleSignIn = async () => {
+    const result = await AuthService.signInWithGoogle();
+    if (result) {
+      const user = await AuthService.queryUser(result.user.uid);
+      if (user) dispatch(setUser(user));
+    }
+  };
+
   const handleShowActions = () => {
     setDisplayClass('block');
     setTimeout(() => setShowActions(true));
@@ -55,17 +64,13 @@ const Done: React.FC<Props> = () => {
   }, [location.state]);
 
   useEffect(() => {
-    const setUserId = async () => {
-      const result = await AuthService.redirectResult();
-
-      if (result) {
-        const id = result.user.uid;
-
-        const user = await AuthService.queryUser(id);
-        dispatch(setUser(user));
-      }
-    };
-    setUserId();
+    if (import.meta.env.DEV) return;
+    const unsubscribe = onAuthStateChanged(AuthService.auth, async (firebaseUser) => {
+      if (!firebaseUser) return;
+      const user = await AuthService.queryUser(firebaseUser.uid);
+      if (user) dispatch(setUser(user));
+    });
+    return unsubscribe;
   }, [dispatch]);
 
   return (
@@ -112,7 +117,7 @@ const Done: React.FC<Props> = () => {
           <HCButton
             color='secondary'
             prefix={<img src={google} alt='icon' />}
-            onClick={AuthService.signInWithGoogle}
+            onClick={handleGoogleSignIn}
             className='mb-2'
           >
             {t('welcome.landing.actions.google')}

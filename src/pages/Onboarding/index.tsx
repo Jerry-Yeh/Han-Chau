@@ -1,4 +1,5 @@
 import React, { useEffect, useState, Fragment, useCallback } from 'react';
+import { onAuthStateChanged } from 'firebase/auth';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeftIcon } from '@heroicons/react/24/outline';
@@ -113,22 +114,17 @@ const Onboarding: React.FC<Props> = () => {
     }, [stage, toNext]);
 
     /** Register and redirect */
-    const setUserId = useCallback(async () => {
-        const result = await AuthService.redirectResult();
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(AuthService.auth, async (firebaseUser) => {
+            if (!firebaseUser || user.id) return;
 
-        if (result) {
-            const id = result.user.uid;
-
+            const id = firebaseUser.uid;
             flushSync(() => setStage(Stage.RESULTS));
-
             dispatch(setUser({ id }));
             await AuthService.saveUser({ ...user, id });
-        }
+        });
+        return unsubscribe;
     }, [user, dispatch]);
-
-    useEffect(() => {
-        setUserId();
-    }, [setUserId]);
 
     return (
         <div className='bg-secondary h-full'>

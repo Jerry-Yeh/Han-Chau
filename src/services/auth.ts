@@ -4,6 +4,7 @@ import {
   FacebookAuthProvider,
   signInWithRedirect,
   getRedirectResult,
+  signInWithPopup,
 } from 'firebase/auth';
 import { setDoc, doc, getDoc } from 'firebase/firestore';
 
@@ -23,9 +24,14 @@ export default class AuthService {
   /** Google */
   static signInWithGoogle = async () => {
     const googleAuthProvider = new GoogleAuthProvider();
-    googleAuthProvider.setCustomParameters({ prmopt: 'select_account' });
+    googleAuthProvider.setCustomParameters({ prompt: 'select_account' });
     this.setSignInType(LOGIN.GOOGLE);
-    signInWithRedirect(this.auth, googleAuthProvider);
+
+    if (import.meta.env.DEV) {
+      return await signInWithPopup(this.auth, googleAuthProvider);
+    } else {
+      signInWithRedirect(this.auth, googleAuthProvider);
+    }
   };
 
   /** Facebook */
