@@ -1,19 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import type { Nullable } from '~/typings/utils';
+import type { User } from '~/typings/user';
 
-export type User = {
-  id: string;
-  height: Nullable<number>;
-  weight: Nullable<number>;
-  gender: Nullable<number>;
-  birth?: Nullable<number>;
-  amount: Nullable<number>;
-  level: Nullable<number>;
-  targetWeight?: number;
-  name: string;
-  login?: string;
-};
+export type { User };
 
 export interface UserState {
   user: User;

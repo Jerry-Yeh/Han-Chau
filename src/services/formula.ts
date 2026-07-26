@@ -3,7 +3,7 @@ import dayjs from 'dayjs';
 import { GENDER, AMOUNT } from '~/enums/user';
 import { LEVEL, CHALLENGE, CHALLENGEWEIGHTED, CHALLENGERANGE } from '~/enums/exercise';
 
-import type { User } from '~/pages/Onboarding/interface';
+import type { User } from '~/typings/user';
 import type { Exercise } from '~/static/exercise/data';
 import type { WorkoutPlanTemplateExercise } from './exercise';
 

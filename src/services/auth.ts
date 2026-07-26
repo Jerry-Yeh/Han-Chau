@@ -12,7 +12,7 @@ import FirebaseService from './firebase';
 // import { parseJwt } from './utilities';
 import { LOGIN } from '~/enums/user';
 
-import type { User } from '~/pages/Onboarding/interface';
+import type { User } from '~/typings/user';
 
 export default class AuthService {
   static auth = getAuth();
