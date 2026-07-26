@@ -6,23 +6,23 @@ import type { ButtonProps, ClickEvent } from '.';
 
 const HCButton: React.FC<ButtonProps> = (props: ButtonProps) => {
   const colorVariants = (color: string, disabled = false) =>
-  ({
-    primary: !disabled
-      ? 'bg-highlight hover:bg-highlight-hover active:bg-highlight-pressed text-onColor'
-      : 'bg-highlight-disabled text-disabled',
-    secondary: !disabled
-      ? 'bg-tertiary hover:bg-hover active:bg-pressed text-secondary'
-      : 'bg-disabled text-disabled',
-    tertiary: !disabled
-      ? 'bg-primary text-secondary hover:bg-hover hover:border-hover active:bg-pressed active:border-pressed  border border-secondary'
-      : 'bg-primary text-disabled border border-disabled',
-    success: !disabled
-      ? 'bg-tertiary text-success hover:bg-hover active:bg-pressed'
-      : 'bg-success-disabled text-disabled',
-    destructive: !disabled
-      ? 'bg-destructive-light text-destructive hover:bg-destructive-light-hover active:bg-destructive-light-pressed'
-      : 'bg-destructive-disabled text-disabled',
-  }[color]);
+    ({
+      primary: !disabled
+        ? 'bg-highlight hover:bg-highlight-hover active:bg-highlight-pressed text-onColor'
+        : 'bg-highlight-disabled text-disabled',
+      secondary: !disabled
+        ? 'bg-tertiary hover:bg-hover active:bg-pressed text-secondary'
+        : 'bg-disabled text-disabled',
+      tertiary: !disabled
+        ? 'bg-primary text-secondary hover:bg-hover hover:border-hover active:bg-pressed active:border-pressed  border border-secondary'
+        : 'bg-primary text-disabled border border-disabled',
+      success: !disabled
+        ? 'bg-tertiary text-success hover:bg-hover active:bg-pressed'
+        : 'bg-success-disabled text-disabled',
+      destructive: !disabled
+        ? 'bg-destructive-light text-destructive hover:bg-destructive-light-hover active:bg-destructive-light-pressed'
+        : 'bg-destructive-disabled text-disabled',
+    }[color]);
   const cursorClass = classNames(props.disabled ? 'cursor-not-allowed' : 'cursor-pointer');
 
   const handleClick = (e: ClickEvent) => {

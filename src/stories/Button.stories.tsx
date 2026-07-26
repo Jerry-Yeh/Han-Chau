@@ -89,6 +89,5 @@ export const Icon: Story = {
     block: false,
     color: 'secondary',
     prefix: <EllipsisVertical />,
-  }
+  },
 };
-

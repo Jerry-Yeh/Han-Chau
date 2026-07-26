@@ -26,14 +26,18 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
   });
 
   /** Record */
-  const handleClickRecord = () => { };
+  const handleClickRecord = () => {};
 
   /** Edit */
-  const handleChangeInput = (value: string, index: number, setId: string, property: 'reps' | 'weight') => {
-
+  const handleChangeInput = (
+    value: string,
+    index: number,
+    setId: string,
+    property: 'reps' | 'weight',
+  ) => {
     const newList = [...props.data];
     const item = newList[index];
-    const set = item.sets.find(it => it.id === setId);
+    const set = item.sets.find((it) => it.id === setId);
 
     if (set) {
       set[property] = Number(value);
@@ -68,7 +72,7 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
   const confirmRemoveSet = () => {
     const newList = [...props.data];
     const currentSets = newList[removedIndex.index].sets;
-    const setIndex = currentSets.findIndex(it => it.id === removedIndex.setId);
+    const setIndex = currentSets.findIndex((it) => it.id === removedIndex.setId);
 
     if (setIndex >= 0) {
       currentSets.splice(setIndex, 1);
@@ -117,7 +121,7 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
     if (!selectedExercise) {
       return;
     } else {
-      const newList = [...props.data].filter(item => item.id !== selectedExercise.id);
+      const newList = [...props.data].filter((item) => item.id !== selectedExercise.id);
 
       props.setData(newList);
       setShowDeleteExerciseModal(false);
@@ -128,7 +132,7 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
   /** Status */
   const [isShowToggleStatusModal, setShowToggleStatusModal] = useState(false);
   const completedExercise = (exercise: WorkoutFormExercise) => {
-    return exercise.sets.every(item => item.weight);
+    return exercise.sets.every((item) => item.weight);
   };
 
   const handleToggleExerciseCompleted = (index: number, exercise: WorkoutFormExercise) => {
@@ -138,7 +142,6 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
     if (!item.isCompleted) {
       item.isCompleted = true;
     } else {
-
       setSelectedExercise(exercise);
       setSelectedExerciseIndex(index);
       setShowToggleStatusModal(true);
@@ -162,56 +165,96 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
 
   return (
     <Fragment>
-      <HCList data={props.data} bleed className={props.className} renderItem={(item, index) => (
-        <HCListItem title={item.title} description={item.description} key={index} img={<ExerciseImg id={item.id} />}>
-          <HCAccordion
-            className='px-4'
-            label={t('workout-sets')}
-            extra={<HCLink onClick={handleClickRecord}>{t('view-record')}</HCLink>}
+      <HCList
+        data={props.data}
+        bleed
+        className={props.className}
+        renderItem={(item, index) => (
+          <HCListItem
+            title={item.title}
+            description={item.description}
+            key={index}
+            img={<ExerciseImg id={item.id} />}
           >
-            <HCSteps
-              className='mb-4'
-              items={item.sets.map((set: WorkoutRecordExerciseSetData, setIndex: number) => ({
-                id: set.id,
-                title: (
-                  <div className='flex pt-2 pb-4 gap-x-2' key={set.id}>
-                    <HCInput value={set.reps} suffix='reps' onChange={(e) => handleChangeInput(e.target.value, index, set.id, 'reps')} />
-                    <HCInput value={set.weight} suffix='kg' onChange={(e) => handleChangeInput(e.target.value, index, set.id, 'weight')} />
-                  </div>
-                ),
-                description: (
-                  <HCAccordion
-                    label={t('set-result', { number: +set.reps * +set.weight })}
-                    size={ACCORDION_SIZE.s}
-                  >
-                    <div className='pt-1'>
-                      <p className='text-body-xs text-tertiary mb-8'>{t('set-remark')}</p>
-                      <button
-                        className='text-destructive'
-                        onClick={() => removeSet(index, setIndex, set.id)}
-                      >
-                        {t('delete-set')}
-                      </button>
+            <HCAccordion
+              className='px-4'
+              label={t('workout-sets')}
+              extra={<HCLink onClick={handleClickRecord}>{t('view-record')}</HCLink>}
+            >
+              <HCSteps
+                className='mb-4'
+                items={item.sets.map((set: WorkoutRecordExerciseSetData, setIndex: number) => ({
+                  id: set.id,
+                  title: (
+                    <div className='flex pt-2 pb-4 gap-x-2' key={set.id}>
+                      <HCInput
+                        value={set.reps}
+                        suffix='reps'
+                        onChange={(e) => handleChangeInput(e.target.value, index, set.id, 'reps')}
+                      />
+                      <HCInput
+                        value={set.weight}
+                        suffix='kg'
+                        onChange={(e) => handleChangeInput(e.target.value, index, set.id, 'weight')}
+                      />
                     </div>
-                  </HCAccordion>
-                ),
-              }))}
-            />
-            <button className='flex items-center pl-2' onClick={() => addSet(index)}>
-              <PlusCircleIcon className='w-5 h-5 mr-1' />
-              <span>{t('add-set')}</span>
-            </button>
-          </HCAccordion>
-          <div className='flex p-4 gap-x-2'>
-            {completedExercise(item)
-              ? item.isCompleted ?
-                <HCButton color='success' onClick={() => handleToggleExerciseCompleted(index, item)}><CheckCircleIcon className='w-5 h-5 mr-2' />動作完成</HCButton> :
-                <HCButton color='secondary' onClick={() => handleToggleExerciseCompleted(index, item)}>完成動作</HCButton>
-              : <HCButton color='secondary' disabled>動作準備中</HCButton>}
-            <HCButton onClick={() => handleClickMore(item)} block={false} color='secondary' prefix={<EllipsisVertical />} />
-          </div>
-        </HCListItem>)}>
-      </HCList >
+                  ),
+                  description: (
+                    <HCAccordion
+                      label={t('set-result', { number: +set.reps * +set.weight })}
+                      size={ACCORDION_SIZE.s}
+                    >
+                      <div className='pt-1'>
+                        <p className='text-body-xs text-tertiary mb-8'>{t('set-remark')}</p>
+                        <button
+                          className='text-destructive'
+                          onClick={() => removeSet(index, setIndex, set.id)}
+                        >
+                          {t('delete-set')}
+                        </button>
+                      </div>
+                    </HCAccordion>
+                  ),
+                }))}
+              />
+              <button className='flex items-center pl-2' onClick={() => addSet(index)}>
+                <PlusCircleIcon className='w-5 h-5 mr-1' />
+                <span>{t('add-set')}</span>
+              </button>
+            </HCAccordion>
+            <div className='flex p-4 gap-x-2'>
+              {completedExercise(item) ? (
+                item.isCompleted ? (
+                  <HCButton
+                    color='success'
+                    onClick={() => handleToggleExerciseCompleted(index, item)}
+                  >
+                    <CheckCircleIcon className='w-5 h-5 mr-2' />
+                    動作完成
+                  </HCButton>
+                ) : (
+                  <HCButton
+                    color='secondary'
+                    onClick={() => handleToggleExerciseCompleted(index, item)}
+                  >
+                    完成動作
+                  </HCButton>
+                )
+              ) : (
+                <HCButton color='secondary' disabled>
+                  動作準備中
+                </HCButton>
+              )}
+              <HCButton
+                onClick={() => handleClickMore(item)}
+                block={false}
+                color='secondary'
+                prefix={<EllipsisVertical />}
+              />
+            </div>
+          </HCListItem>
+        )}
+      ></HCList>
 
       {/* Remove set modal */}
       {props.data.length > 0 && (
@@ -221,7 +264,7 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
           title={t('delete-set-modal.title')}
           description={t('delete-set-modal.description', {
             name: props.data[removedIndex.index][`name${capitalizeLanguage}`],
-            number: removedIndex.setIndex + 1
+            number: removedIndex.setIndex + 1,
           })}
           cancel={t('delete-set-modal.cancel')}
           confirm={t('delete-set-modal.confirm')}
@@ -230,35 +273,41 @@ const WorkoutForm: React.FC<WorkoutFormProps> = (props: WorkoutFormProps) => {
         />
       )}
 
-      {selectedExercise && <Fragment>
-        {/* More */}
-        <HCBottomSheet show={isShowMore} onClose={handleCloseMore} title={t('more.title')}>
-          <HCList data={moreActions} bleed />
-        </HCBottomSheet>
+      {selectedExercise && (
+        <Fragment>
+          {/* More */}
+          <HCBottomSheet show={isShowMore} onClose={handleCloseMore} title={t('more.title')}>
+            <HCList data={moreActions} bleed />
+          </HCBottomSheet>
 
-        <HCModal
-          open={isShowDeleteExerciseModal}
-          title={t('delete-exercise-modal.title')}
-          type='error'
-          description={t('delete-exercise-modal.description', { name: selectedExercise[`name${capitalizeLanguage}`] })}
-          cancel={t('delete-exercise-modal.cancel')}
-          confirm={t('delete-exercise-modal.confirm')}
-          onCancel={handleCloseDeleteExerciseModal}
-          onConfirm={handleConfirmDeleteExercise} />
+          <HCModal
+            open={isShowDeleteExerciseModal}
+            title={t('delete-exercise-modal.title')}
+            type='error'
+            description={t('delete-exercise-modal.description', {
+              name: selectedExercise[`name${capitalizeLanguage}`],
+            })}
+            cancel={t('delete-exercise-modal.cancel')}
+            confirm={t('delete-exercise-modal.confirm')}
+            onCancel={handleCloseDeleteExerciseModal}
+            onConfirm={handleConfirmDeleteExercise}
+          />
 
-        {/* Status */}
-        <HCModal
-          open={isShowToggleStatusModal}
-          title={t('change-exercise-status-modal.title')}
-          type='warning'
-          description={t('change-exercise-status-modal.description', { name: selectedExercise[`name${capitalizeLanguage}`] })}
-          cancel={t('change-exercise-status-modal.cancel')}
-          confirm={t('change-exercise-status-modal.confirm')}
-          onCancel={handleCloseToggleStatusModal}
-          onConfirm={handleConfirmToggleStatus} />
-      </Fragment>}
-
-
+          {/* Status */}
+          <HCModal
+            open={isShowToggleStatusModal}
+            title={t('change-exercise-status-modal.title')}
+            type='warning'
+            description={t('change-exercise-status-modal.description', {
+              name: selectedExercise[`name${capitalizeLanguage}`],
+            })}
+            cancel={t('change-exercise-status-modal.cancel')}
+            confirm={t('change-exercise-status-modal.confirm')}
+            onCancel={handleCloseToggleStatusModal}
+            onConfirm={handleConfirmToggleStatus}
+          />
+        </Fragment>
+      )}
     </Fragment>
   );
 };

@@ -143,43 +143,41 @@ const Plan: React.FC = () => {
         </footer>
       }
     >
-      {
-        planList.length === 0 ? (
-          <div className='h-full flex flex-col items-center justify-center px-4'>
-            <img src={EmptyFitnessPlan} alt='empty plan' className='mb-6' />
-            <h3 className='text-heading-m mb-6 px-15 text-center'>{t('empty-plan')}</h3>
-            <HCButton color='primary' block={false} onClick={() => setShowCreatePlan(true)}>
-              {t('make-workout-plan-immediately')}
-            </HCButton>
-          </div>
-        ) : (
-          <Fragment>
-            {filteredPlanList.length > 0 && (
-              <PlanList data={filteredPlanList} onClick={handleClickItem} />
-            )}
-            <div
-              className={`relative flex flex-col gap-y-4 px-4 ${
-                filteredPlanList.length === 0 && 'pt-4'
-              }`}
-            >
-              <div className='text-body-s text-tertiary flex justify-center'>
-                <p className='py-4'>{t('without-any-plan')}</p>
-              </div>
-              {filteredPlanList.length === 0 && (
-                <div className='flex flex-col items-center'>
-                  <img src={EmptyFitnessPlan} alt='empty fitness plan' className='mb-6' />
-                  <h3 className='text-heading-m mb-6 px-15 text-center'>
-                    {t('empty-filtered-plan')}
-                  </h3>
-                </div>
-              )}
-              <HCFloatButton bottomClass='bottom-22' onClick={() => setShowCreatePlan(true)}>
-                <PlusIcon />
-              </HCFloatButton>
+      {planList.length === 0 ? (
+        <div className='h-full flex flex-col items-center justify-center px-4'>
+          <img src={EmptyFitnessPlan} alt='empty plan' className='mb-6' />
+          <h3 className='text-heading-m mb-6 px-15 text-center'>{t('empty-plan')}</h3>
+          <HCButton color='primary' block={false} onClick={() => setShowCreatePlan(true)}>
+            {t('make-workout-plan-immediately')}
+          </HCButton>
+        </div>
+      ) : (
+        <Fragment>
+          {filteredPlanList.length > 0 && (
+            <PlanList data={filteredPlanList} onClick={handleClickItem} />
+          )}
+          <div
+            className={`relative flex flex-col gap-y-4 px-4 ${
+              filteredPlanList.length === 0 && 'pt-4'
+            }`}
+          >
+            <div className='text-body-s text-tertiary flex justify-center'>
+              <p className='py-4'>{t('without-any-plan')}</p>
             </div>
-          </Fragment>
-        )
-      }
+            {filteredPlanList.length === 0 && (
+              <div className='flex flex-col items-center'>
+                <img src={EmptyFitnessPlan} alt='empty fitness plan' className='mb-6' />
+                <h3 className='text-heading-m mb-6 px-15 text-center'>
+                  {t('empty-filtered-plan')}
+                </h3>
+              </div>
+            )}
+            <HCFloatButton bottomClass='bottom-22' onClick={() => setShowCreatePlan(true)}>
+              <PlusIcon />
+            </HCFloatButton>
+          </div>
+        </Fragment>
+      )}
 
       <CreatePlan
         show={isShowCreatePlan}

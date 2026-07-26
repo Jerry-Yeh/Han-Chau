@@ -20,8 +20,9 @@ const Steps: React.FC<StepsProps> = ({ className, items, dark = false }: StepsPr
           <div className={`step__content grow ${dark ? 'text-white' : ''}`}>
             <div className='step__content__title text-heading-s text-secondary'>{item.title}</div>
             <div
-              className={`${item.title ? 'step__content__description' : 'step__content__description--titleless'
-                } text-secondary`}
+              className={`${
+                item.title ? 'step__content__description' : 'step__content__description--titleless'
+              } text-secondary`}
             >
               {item.description}
             </div>

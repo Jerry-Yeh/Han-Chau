@@ -178,11 +178,7 @@ const Exercises: React.FC = () => {
         </HCHeader>
       }
     >
-      <ExerciseList
-        data={result}
-        onClick={handleClickExercise}
-        onControl={handleControlExercise}
-      />
+      <ExerciseList data={result} onClick={handleClickExercise} onControl={handleControlExercise} />
 
       <ExerciseFilter
         show={isShowExerciseFilter}

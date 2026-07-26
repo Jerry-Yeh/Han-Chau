@@ -24,125 +24,125 @@ import { setUser } from '~/store/features/user';
 import { Stage } from '~/enums/onboarding';
 
 interface Props {
-    children?: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 const Onboarding: React.FC<Props> = () => {
-    const navigate = useNavigate();
-    const { t } = useTranslation();
-    const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const dispatch = useAppDispatch();
 
-    const user = useAppSelector((state) => state.user.user);
+  const user = useAppSelector((state) => state.user.user);
 
-    /** Path & Style */
-    const [nextPath, setNextPath] = useState('');
-    const [progressPercentage, setProgressPercentage] = useState(0);
-    const [stage, setStage] = useState(Stage.HEIGHT);
+  /** Path & Style */
+  const [nextPath, setNextPath] = useState('');
+  const [progressPercentage, setProgressPercentage] = useState(0);
+  const [stage, setStage] = useState(Stage.HEIGHT);
 
-    const toPrev = () => {
-        const values = Object.values(Stage);
-        const map = new Map(values.map((k, i) => [k, values[i - 1]]));
-        if (stage === Stage.HEIGHT) {
-            navigate('/');
-        } else {
-            setStage(map.get(stage) as Stage);
-        }
-    };
+  const toPrev = () => {
+    const values = Object.values(Stage);
+    const map = new Map(values.map((k, i) => [k, values[i - 1]]));
+    if (stage === Stage.HEIGHT) {
+      navigate('/');
+    } else {
+      setStage(map.get(stage) as Stage);
+    }
+  };
 
-    const toNext = useCallback(() => {
-        const values = Object.values(Stage);
-        const map = new Map(values.map((k, i) => [k, values[i + 1]]));
-        setStage(map.get(stage) as Stage);
-    }, [stage]);
+  const toNext = useCallback(() => {
+    const values = Object.values(Stage);
+    const map = new Map(values.map((k, i) => [k, values[i + 1]]));
+    setStage(map.get(stage) as Stage);
+  }, [stage]);
 
-    useEffect(() => {
-        if (user.id && stage !== Stage.RESULTS) {
-            navigate('/workout-plan');
-        }
-    }, [user.id, navigate, stage]);
+  useEffect(() => {
+    if (user.id && stage !== Stage.RESULTS) {
+      navigate('/workout-plan');
+    }
+  }, [user.id, navigate, stage]);
 
-    const [renderComponent, setRenderComponent] = useState(<Height toNext={toNext} />);
+  const [renderComponent, setRenderComponent] = useState(<Height toNext={toNext} />);
 
-    useEffect(() => {
-        setNextPath('');
+  useEffect(() => {
+    setNextPath('');
 
-        switch (stage) {
-            case Stage.HEIGHT:
-                setRenderComponent(<Height toNext={toNext} />);
-                setProgressPercentage(11);
-                break;
-            case Stage.WEIGHT:
-                setRenderComponent(<Weight toNext={toNext} />);
-                setProgressPercentage(22);
-                break;
-            case Stage.GENDER:
-                setRenderComponent(<Gender toNext={toNext} />);
-                setProgressPercentage(33);
-                break;
-            case Stage.BIRTH:
-                setRenderComponent(<Birth toNext={toNext} />);
-                setNextPath('/onboarding/amount');
-                setProgressPercentage(44);
-                break;
-            case Stage.AMOUNT:
-                setRenderComponent(<Amount toNext={toNext} />);
-                setProgressPercentage(55);
-                break;
-            case Stage.LEVEL:
-                setRenderComponent(<Level toNext={toNext} />);
-                setProgressPercentage(66);
-                break;
-            case Stage.TARGET:
-                setRenderComponent(<Target toNext={toNext} />);
-                setProgressPercentage(77);
-                break;
-            case Stage.NAME:
-                setRenderComponent(<Name toNext={toNext} />);
-                setProgressPercentage(88);
-                break;
-            case Stage.LOGIN:
-                setRenderComponent(<Login />);
-                setProgressPercentage(100);
-                break;
-            case Stage.RESULTS:
-                setRenderComponent(<Results />);
-                setProgressPercentage(0);
-                break;
-            default:
-                break;
-        }
-    }, [stage, toNext]);
+    switch (stage) {
+      case Stage.HEIGHT:
+        setRenderComponent(<Height toNext={toNext} />);
+        setProgressPercentage(11);
+        break;
+      case Stage.WEIGHT:
+        setRenderComponent(<Weight toNext={toNext} />);
+        setProgressPercentage(22);
+        break;
+      case Stage.GENDER:
+        setRenderComponent(<Gender toNext={toNext} />);
+        setProgressPercentage(33);
+        break;
+      case Stage.BIRTH:
+        setRenderComponent(<Birth toNext={toNext} />);
+        setNextPath('/onboarding/amount');
+        setProgressPercentage(44);
+        break;
+      case Stage.AMOUNT:
+        setRenderComponent(<Amount toNext={toNext} />);
+        setProgressPercentage(55);
+        break;
+      case Stage.LEVEL:
+        setRenderComponent(<Level toNext={toNext} />);
+        setProgressPercentage(66);
+        break;
+      case Stage.TARGET:
+        setRenderComponent(<Target toNext={toNext} />);
+        setProgressPercentage(77);
+        break;
+      case Stage.NAME:
+        setRenderComponent(<Name toNext={toNext} />);
+        setProgressPercentage(88);
+        break;
+      case Stage.LOGIN:
+        setRenderComponent(<Login />);
+        setProgressPercentage(100);
+        break;
+      case Stage.RESULTS:
+        setRenderComponent(<Results />);
+        setProgressPercentage(0);
+        break;
+      default:
+        break;
+    }
+  }, [stage, toNext]);
 
-    /** Register and redirect */
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(AuthService.auth, async (firebaseUser) => {
-            if (!firebaseUser || user.id) return;
+  /** Register and redirect */
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(AuthService.auth, async (firebaseUser) => {
+      if (!firebaseUser || user.id) return;
 
-            const id = firebaseUser.uid;
-            flushSync(() => setStage(Stage.RESULTS));
-            dispatch(setUser({ id }));
-            await AuthService.saveUser({ ...user, id });
-        });
-        return unsubscribe;
-    }, [user, dispatch]);
+      const id = firebaseUser.uid;
+      flushSync(() => setStage(Stage.RESULTS));
+      dispatch(setUser({ id }));
+      await AuthService.saveUser({ ...user, id });
+    });
+    return unsubscribe;
+  }, [user, dispatch]);
 
-    return (
-        <div className='bg-secondary h-full'>
-            {stage !== Stage.RESULTS && (
-                <Fragment>
-                    <HCHeader
-                        size='s'
-                        prefix={<ArrowLeftIcon className='w-8 h-8' onClick={toPrev} />}
-                        suffix={nextPath && <button onClick={toNext}>{t('skip')}</button>}
-                    />
-                    <HCHeaderRegion behavior='fixed'>
-                        <HCProgress percentage={progressPercentage} />
-                    </HCHeaderRegion>
-                </Fragment>
-            )}
-            {renderComponent}
-        </div>
-    );
+  return (
+    <div className='bg-secondary h-full'>
+      {stage !== Stage.RESULTS && (
+        <Fragment>
+          <HCHeader
+            size='s'
+            prefix={<ArrowLeftIcon className='w-8 h-8' onClick={toPrev} />}
+            suffix={nextPath && <button onClick={toNext}>{t('skip')}</button>}
+          />
+          <HCHeaderRegion behavior='fixed'>
+            <HCProgress percentage={progressPercentage} />
+          </HCHeaderRegion>
+        </Fragment>
+      )}
+      {renderComponent}
+    </div>
+  );
 };
 
 export default Onboarding;

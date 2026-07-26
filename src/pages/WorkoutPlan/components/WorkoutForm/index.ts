@@ -17,6 +17,6 @@ export interface WorkoutFormExercise extends WorkoutRecordExerciseData, Omit<Exe
   title: string;
   description: string;
   isCompleted: boolean;
-};
+}
 
 export default WorkoutForm;

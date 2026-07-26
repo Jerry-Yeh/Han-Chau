@@ -20,9 +20,9 @@ import { Exercise, exerciseList } from '~/static/exercise/data';
 
 import type { AddRecordProps } from '.';
 import type {
-    WorkoutRecord,
-    WorkoutRecordExerciseSetData,
-    WorkoutRecordExerciseData,
+  WorkoutRecord,
+  WorkoutRecordExerciseSetData,
+  WorkoutRecordExerciseData,
 } from '~/services/exercise';
 
 import XMark from '~/assets/img/heroicons/mini/x-mark';
@@ -30,185 +30,181 @@ import Plus from '~/assets/img/heroicons/mini/plus';
 import EllipsisVertical from '~/assets/img/heroicons/mini/ellipsis-vertical';
 
 const AddRecord: React.FC<AddRecordProps> = () => {
-    const { t } = useTranslation('translation', { keyPrefix: 'exercise.record' });
-    const dispatch = useAppDispatch();
-    const navigate = useNavigate();
-    const capitalizeLanguage = useAppSelector((state) => state.language.capitalizeLanguage);
-    const language = useAppSelector((state) => state.language.language);
-    const { planId } = useParams();
-    const user = useAppSelector((state) => state.user.user);
+  const { t } = useTranslation('translation', { keyPrefix: 'exercise.record' });
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const capitalizeLanguage = useAppSelector((state) => state.language.capitalizeLanguage);
+  const language = useAppSelector((state) => state.language.language);
+  const { planId } = useParams();
+  const user = useAppSelector((state) => state.user.user);
 
-    const [plan] = useUrlPlan();
-    const [record, setRecord] = useState<WorkoutRecord>({
-        userId: user.id,
-        planId: planId as string,
-        note: '',
-        time: moment().format('YYYY/MM/DD HH:MM'),
-        exerciseList: [],
+  const [plan] = useUrlPlan();
+  const [record, setRecord] = useState<WorkoutRecord>({
+    userId: user.id,
+    planId: planId as string,
+    note: '',
+    time: moment().format('YYYY/MM/DD HH:MM'),
+    exerciseList: [],
+  });
+
+  useEffect(() => {
+    dispatch({ type: 'loading/setShow', payload: true });
+
+    setRecord({
+      ...record,
+      exerciseList: plan.exerciseList.map((item) => {
+        const { id, exerciseId, sets, reps } = item;
+        const recordSets: WorkoutRecordExerciseSetData[] = Array(sets)
+          .fill(null)
+          .map(() => ({
+            reps,
+            weight: 0,
+            id: uuidv4(),
+          }));
+
+        return { id, exerciseId, sets: recordSets };
+      }),
     });
 
-    useEffect(() => {
-        dispatch({ type: 'loading/setShow', payload: true });
+    dispatch({ type: 'loading/setShow', payload: false });
+  }, [dispatch, plan.exerciseList]);
 
-        setRecord({
-            ...record,
-            exerciseList: plan.exerciseList.map((item) => {
-                const { id, exerciseId, sets, reps } = item;
-                const recordSets: WorkoutRecordExerciseSetData[] = Array(sets)
-                    .fill(null)
-                    .map(() => ({
-                        reps,
-                        weight: 0,
-                        id: uuidv4(),
-                    }));
+  const handleClose = () => {
+    navigate(`/workout-plan/${planId}`);
+  };
 
-                return { id, exerciseId, sets: recordSets };
-            }),
-        });
+  /** Workout form */
+  const [workoutFormData, setWorkoutFormData] = useState<WorkoutFormExercise[]>([]);
+  const [percentage, setPercentage] = useState(0);
+  const [isDisabledSave, setDisabledSave] = useState(false);
 
-        dispatch({ type: 'loading/setShow', payload: false });
-    }, [dispatch, plan.exerciseList]);
+  useEffect(() => {
+    const transExerciseFromTemplate = ({
+      id,
+      exerciseId,
+      sets,
+    }: WorkoutRecordExerciseData): WorkoutFormExercise => {
+      const exercise = exerciseList.find((exercise) => exercise.id === exerciseId) as Exercise;
 
-    const handleClose = () => {
-        navigate(`/workout-plan/${planId}`);
+      return {
+        ...exercise,
+        id,
+        exerciseId,
+        sets,
+        img: <ExerciseImg id={id} />,
+        title: exercise[`name${capitalizeLanguage}`],
+        description: `${level[exercise.level][language]} · ${ExerciseService.getExerciseMusclesText(
+          exercise.muscles,
+        )}`,
+        isCompleted: false,
+      };
     };
 
-    /** Workout form */
-    const [workoutFormData, setWorkoutFormData] = useState<WorkoutFormExercise[]>([]);
-    const [percentage, setPercentage] = useState(0);
-    const [isDisabledSave, setDisabledSave] = useState(false);
+    setWorkoutFormData(record.exerciseList.map((item) => transExerciseFromTemplate(item)));
+  }, [record.exerciseList]);
 
-    useEffect(() => {
-        const transExerciseFromTemplate = ({
-            id,
-            exerciseId,
-            sets,
-        }: WorkoutRecordExerciseData): WorkoutFormExercise => {
-            const exercise = exerciseList.find(
-                (exercise) => exercise.id === exerciseId,
-            ) as Exercise;
+  useEffect(() => {
+    const total = workoutFormData.length;
+    const completedAmount = workoutFormData.filter((item) => item.isCompleted).length;
 
-            return {
-                ...exercise,
-                id,
-                exerciseId,
-                sets,
-                img: <ExerciseImg id={id} />,
-                title: exercise[`name${capitalizeLanguage}`],
-                description: `${
-                    level[exercise.level][language]
-                } · ${ExerciseService.getExerciseMusclesText(exercise.muscles)}`,
-                isCompleted: false,
-            };
-        };
+    setPercentage(total ? Math.round((completedAmount / total) * 100) : 0);
+    setDisabledSave(!completedAmount);
+  }, [workoutFormData]);
 
-        setWorkoutFormData(record.exerciseList.map((item) => transExerciseFromTemplate(item)));
-    }, [record.exerciseList]);
+  /** Add exercise */
+  const [isShowAddExercise, setShowAddExercise] = useState(false);
 
-    useEffect(() => {
-        const total = workoutFormData.length;
-        const completedAmount = workoutFormData.filter((item) => item.isCompleted).length;
+  const addExercise = () => {
+    setShowAddExercise(true);
+  };
 
-        setPercentage(total ? Math.round((completedAmount / total) * 100) : 0);
-        setDisabledSave(!completedAmount);
-    }, [workoutFormData]);
+  const handleCloseAddExercise = () => {
+    setShowAddExercise(false);
+  };
 
-    /** Add exercise */
-    const [isShowAddExercise, setShowAddExercise] = useState(false);
+  const handleConfirmAddExercise = (value: AddExerciseValue) => {
+    const { id, exerciseId, sets, reps } = value;
 
-    const addExercise = () => {
-        setShowAddExercise(true);
-    };
+    setRecord({
+      ...record,
+      exerciseList: [
+        ...record.exerciseList,
+        {
+          id,
+          exerciseId,
+          sets: Array(sets)
+            .fill(null)
+            .map(() => ({ reps, weight: 0, id: uuidv4() })),
+        },
+      ],
+    });
+    handleCloseAddExercise();
+  };
 
-    const handleCloseAddExercise = () => {
-        setShowAddExercise(false);
-    };
+  /** Save record */
+  const handleSaveRecord = async () => {
+    const recordId = await ExerciseService.addRecord(record);
 
-    const handleConfirmAddExercise = (value: AddExerciseValue) => {
-        const { id, exerciseId, sets, reps } = value;
+    navigate(`/workout-plan/${planId}/record/${recordId}`);
+  };
 
-        setRecord({
-            ...record,
-            exerciseList: [
-                ...record.exerciseList,
-                {
-                    id,
-                    exerciseId,
-                    sets: Array(sets)
-                        .fill(null)
-                        .map(() => ({ reps, weight: 0, id: uuidv4() })),
-                },
-            ],
-        });
-        handleCloseAddExercise();
-    };
-
-    /** Save record */
-    const handleSaveRecord = async () => {
-        const recordId = await ExerciseService.addRecord(record);
-
-        navigate(`/workout-plan/${planId}/record/${recordId}`);
-    };
-
-    return (
-        <Layout
-            header={
-                <HCHeader
-                    prefix={
-                        <HCHeaderIconButton onClick={handleClose}>
-                            <XMark />
-                        </HCHeaderIconButton>
-                    }
-                    suffix={
-                        <div className='flex'>
-                            <HCHeaderIconButton onClick={addExercise}>
-                                <Plus />
-                            </HCHeaderIconButton>
-                            <HCHeaderIconButton>
-                                <EllipsisVertical />
-                            </HCHeaderIconButton>
-                        </div>
-                    }
-                    title={t('title')}
-                    behavior='fully'
-                >
-                    <HCHeaderRegion behavior='fully' className='bg-primary'>
-                        <div className='text-heading-m text-primary pl-4 pb-3'>
-                            {t('expanded-title')}
-                        </div>
-                    </HCHeaderRegion>
-                    <HCHeaderRegion behavior='fully' className='bg-primary px-4'>
-                        <div className='text-body-s text-tertiary mb-4'>
-                            {plan.name}· {record.time}
-                        </div>
-                        <HCProgress percentage={percentage} className='mb-2' />
-                        <div className='text-body-xs'>
-                            <span className='text-placeholder'>
-                                {t('completeness')}: {percentage}%
-                            </span>
-                            <span className='text-tertiary'></span>
-                        </div>
-                    </HCHeaderRegion>
-                </HCHeader>
-            }
-            footer={
-                <div className='p-4 w-full border border-secondary bg-primary'>
-                    <HCButton color='primary' disabled={isDisabledSave} onClick={handleSaveRecord}>
-                        {t('end-of-record')}
-                    </HCButton>
-                </div>
-            }
+  return (
+    <Layout
+      header={
+        <HCHeader
+          prefix={
+            <HCHeaderIconButton onClick={handleClose}>
+              <XMark />
+            </HCHeaderIconButton>
+          }
+          suffix={
+            <div className='flex'>
+              <HCHeaderIconButton onClick={addExercise}>
+                <Plus />
+              </HCHeaderIconButton>
+              <HCHeaderIconButton>
+                <EllipsisVertical />
+              </HCHeaderIconButton>
+            </div>
+          }
+          title={t('title')}
+          behavior='fully'
         >
-            <HCWorkoutForm data={workoutFormData} setData={setWorkoutFormData} />
+          <HCHeaderRegion behavior='fully' className='bg-primary'>
+            <div className='text-heading-m text-primary pl-4 pb-3'>{t('expanded-title')}</div>
+          </HCHeaderRegion>
+          <HCHeaderRegion behavior='fully' className='bg-primary px-4'>
+            <div className='text-body-s text-tertiary mb-4'>
+              {plan.name}· {record.time}
+            </div>
+            <HCProgress percentage={percentage} className='mb-2' />
+            <div className='text-body-xs'>
+              <span className='text-placeholder'>
+                {t('completeness')}: {percentage}%
+              </span>
+              <span className='text-tertiary'></span>
+            </div>
+          </HCHeaderRegion>
+        </HCHeader>
+      }
+      footer={
+        <div className='p-4 w-full border border-secondary bg-primary'>
+          <HCButton color='primary' disabled={isDisabledSave} onClick={handleSaveRecord}>
+            {t('end-of-record')}
+          </HCButton>
+        </div>
+      }
+    >
+      <HCWorkoutForm data={workoutFormData} setData={setWorkoutFormData} />
 
-            <AddExercise
-                isShow={isShowAddExercise}
-                type={ADD_EXERCISE_TYPE.RECORD}
-                onClose={handleCloseAddExercise}
-                onConfirm={handleConfirmAddExercise}
-            />
-        </Layout>
-    );
+      <AddExercise
+        isShow={isShowAddExercise}
+        type={ADD_EXERCISE_TYPE.RECORD}
+        onClose={handleCloseAddExercise}
+        onConfirm={handleConfirmAddExercise}
+      />
+    </Layout>
+  );
 };
 
 export default AddRecord;

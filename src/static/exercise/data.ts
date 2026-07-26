@@ -1,11 +1,4 @@
-import {
-  LEVEL,
-  MUSCLES,
-  MODALITY,
-  UPPERLOWERCORE,
-  PULLPUSH,
-  JOINT,
-} from '~/enums/exercise';
+import { LEVEL, MUSCLES, MODALITY, UPPERLOWERCORE, PULLPUSH, JOINT } from '~/enums/exercise';
 
 export interface VideoClip {
   url: string;
@@ -28,7 +21,11 @@ export interface Exercise {
 
 export const exerciseList: Exercise[] = [
   {
-    video: { url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit', start: 33, end: 95 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit',
+      start: 33,
+      end: 95,
+    },
     id: 77,
     level: 3,
     modality: 1,
@@ -62,7 +59,11 @@ export const exerciseList: Exercise[] = [
     level: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit', start: 125, end: 185 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit',
+      start: 125,
+      end: 185,
+    },
     muscles: [5, 20],
     upperLowerCore: 1,
     nameEn: 'Incline Dumbbell Bench Press',
@@ -96,7 +97,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '坐姿單腳小腿上提',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=EJNDwRMBQu0&ab_channel=KosmoFit', start: 317, end: 378 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=EJNDwRMBQu0&ab_channel=KosmoFit',
+      start: 317,
+      end: 378,
+    },
     pushPull: 1,
     nameEn: 'Pec Deck Rear Delt Extensions',
     upperLowerCore: 1,
@@ -130,7 +135,11 @@ export const exerciseList: Exercise[] = [
     modality: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 693, end: 725 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 693,
+      end: 725,
+    },
     nameZh: 'V 型上舉',
     upperLowerCore: 3,
     pushPull: 1,
@@ -142,7 +151,11 @@ export const exerciseList: Exercise[] = [
     level: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=bZ0PvQhS20g&ab_channel=KosmoFit', start: 47, end: 97 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=bZ0PvQhS20g&ab_channel=KosmoFit',
+      start: 47,
+      end: 97,
+    },
     joint: 1,
     modality: 1,
     pushPull: 1,
@@ -165,7 +178,11 @@ export const exerciseList: Exercise[] = [
     modality: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 156, end: 165 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 156,
+      end: 165,
+    },
     muscles: [30, 3],
     id: 65,
     nameEn: 'Alternating Dumbbell Hammer  Curl',
@@ -188,7 +205,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Deadlift',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit', start: 80, end: 122 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit',
+      start: 80,
+      end: 122,
+    },
     level: 1,
     pushPull: 2,
     upperLowerCore: 1,
@@ -211,7 +232,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Bq6V2WLVl5I&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 130, end: 190 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Bq6V2WLVl5I&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 130,
+      end: 190,
+    },
     level: 2,
     nameZh: '單手滑輪繩索側平舉',
     upperLowerCore: 1,
@@ -223,7 +248,11 @@ export const exerciseList: Exercise[] = [
     joint: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ymjK_xoz-zM&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 145, end: 195 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ymjK_xoz-zM&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 145,
+      end: 195,
+    },
     joint: 1,
     modality: 1,
     pushPull: 1,
@@ -235,7 +264,11 @@ export const exerciseList: Exercise[] = [
     level: 3,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=xbuegWdo5s8&t=152s&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 21, end: 65 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=xbuegWdo5s8&t=152s&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 21,
+      end: 65,
+    },
     upperLowerCore: 1,
     nameEn: 'Wide-Grip Lat Pulldown',
     muscles: [2, 16],
@@ -269,7 +302,11 @@ export const exerciseList: Exercise[] = [
     level: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=c0jejD_2W-w&ab_channel=KosmoFit', start: 252, end: 313 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=c0jejD_2W-w&ab_channel=KosmoFit',
+      start: 252,
+      end: 313,
+    },
     upperLowerCore: 1,
     modality: 1,
     joint: 1,
@@ -336,7 +373,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Dumbbell Side Lunge',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 240, end: 258 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 240,
+      end: 258,
+    },
     level: 2,
     nameEn: 'Rope Triceps Pushdown',
     joint: 2,
@@ -348,7 +389,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 120, end: 137 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 120,
+      end: 137,
+    },
     level: 2,
     modality: 1,
     pushPull: 2,
@@ -459,7 +504,11 @@ export const exerciseList: Exercise[] = [
     muscles: [6, 22],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit', start: 51, end: 79 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit',
+      start: 51,
+      end: 79,
+    },
     muscles: [5, 20],
     pushPull: 1,
     nameZh: '蝴蝶機夾胸',
@@ -471,7 +520,11 @@ export const exerciseList: Exercise[] = [
     level: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit', start: 115, end: 152 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit',
+      start: 115,
+      end: 152,
+    },
     nameEn: 'Barbell Curl',
     level: 1,
     pushPull: 2,
@@ -483,7 +536,11 @@ export const exerciseList: Exercise[] = [
     muscles: [30, 3],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8TRJI7g3pD0&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta', start: 410, end: 444 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8TRJI7g3pD0&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta',
+      start: 410,
+      end: 444,
+    },
     level: 3,
     nameZh: '上斜啞鈴槌式彎舉',
     id: 78,
@@ -528,7 +585,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=F-JwhGe4UNc&ab_channel=KosmoFit', start: 50, end: 274 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=F-JwhGe4UNc&ab_channel=KosmoFit',
+      start: 50,
+      end: 274,
+    },
     nameZh: '俯身槓鈴划船',
     level: 1,
     nameEn: 'Bent-Over Barbell Row',
@@ -562,7 +623,11 @@ export const exerciseList: Exercise[] = [
     muscles: [6, 21],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 41, end: 59 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 41,
+      end: 59,
+    },
     nameZh: '上斜滑輪繩索交叉',
     upperLowerCore: 1,
     pushPull: 1,
@@ -629,7 +694,11 @@ export const exerciseList: Exercise[] = [
     modality: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 224, end: 240 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 224,
+      end: 240,
+    },
     joint: 2,
     upperLowerCore: 1,
     nameEn: 'Overhead Rope Cable Tricep Extension',
@@ -641,7 +710,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '雙頭繩索過頭三頭肌伸展',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=4O2J0rD9et8&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness', start: 124, end: 210 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=4O2J0rD9et8&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness',
+      start: 124,
+      end: 210,
+    },
     nameEn: 'Kneeling Ab Rollout',
     upperLowerCore: 3,
     modality: 1,
@@ -741,7 +814,11 @@ export const exerciseList: Exercise[] = [
     muscles: [5, 20],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit', start: 186, end: 245 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit',
+      start: 186,
+      end: 245,
+    },
     joint: 2,
     id: 69,
     upperLowerCore: 1,
@@ -753,7 +830,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=K7BAXitydQ0&ab_channel=KosmoFit', start: 16, end: 70 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=K7BAXitydQ0&ab_channel=KosmoFit',
+      start: 16,
+      end: 70,
+    },
     id: 10,
     nameZh: '交叉捲腹',
     nameEn: 'Cross Crunch',
@@ -798,7 +879,11 @@ export const exerciseList: Exercise[] = [
     muscles: [5, 20],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit', start: 250, end: 195 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit',
+      start: 250,
+      end: 195,
+    },
     upperLowerCore: 1,
     muscles: [5, 20],
     modality: 2,
@@ -810,7 +895,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=P5yYpBMy9UM&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta', start: 367, end: 409 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=P5yYpBMy9UM&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta',
+      start: 367,
+      end: 409,
+    },
     modality: 1,
     nameZh: '俯身長槓鈴划船',
     nameEn: 'Bent-Over Long Barbell Row',
@@ -877,7 +966,11 @@ export const exerciseList: Exercise[] = [
     joint: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 226, end: 278 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 226,
+      end: 278,
+    },
     modality: 1,
     nameEn: 'Overhead Single Dumbbell Tricep Extension',
     id: 259,
@@ -944,7 +1037,11 @@ export const exerciseList: Exercise[] = [
     joint: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit', start: 245, end: 294 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit',
+      start: 245,
+      end: 294,
+    },
     muscles: [30, 9],
     upperLowerCore: 1,
     id: 268,
@@ -967,7 +1064,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=sDboZeOgvTs&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 68, end: 101 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=sDboZeOgvTs&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 68,
+      end: 101,
+    },
     nameZh: '反手上斜啞鈴划船',
     level: 3,
     joint: 1,
@@ -1034,7 +1135,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Close-Grip Bench Press',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=A25eIp4d_cs&ab_channel=CYFIT%E5%85%86%E4%BD%91', start: 84, end: 106 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=A25eIp4d_cs&ab_channel=CYFIT%E5%85%86%E4%BD%91',
+      start: 84,
+      end: 106,
+    },
     nameZh: '俯身單手長槓鈴划船',
     nameEn: 'Bent-Over Single-Arm Long Barbell Row',
     level: 3,
@@ -1046,7 +1151,11 @@ export const exerciseList: Exercise[] = [
     modality: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Bq6V2WLVl5I&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 667, end: 700 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Bq6V2WLVl5I&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 667,
+      end: 700,
+    },
     level: 2,
     joint: 2,
     nameEn: 'Overhead Single-Arm Cable Tricep Extension',
@@ -1091,7 +1200,11 @@ export const exerciseList: Exercise[] = [
     id: 264,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ZZ3rmX8YvgM&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness', start: 120, end: 228 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ZZ3rmX8YvgM&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness',
+      start: 120,
+      end: 228,
+    },
     level: 1,
     muscles: [1, 14],
     nameEn: 'Front Plank (from knees)',
@@ -1103,7 +1216,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 3,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 442, end: 468 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 442,
+      end: 468,
+    },
     nameEn: 'Machine Shoulder Press',
     level: 1,
     id: 213,
@@ -1137,7 +1254,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Seated Row',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=WW-pOAke1aw&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness', start: 52, end: 125 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=WW-pOAke1aw&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness',
+      start: 52,
+      end: 125,
+    },
     id: 51,
     nameZh: '俯身仰臥槓鈴划船',
     pushPull: 2,
@@ -1160,7 +1281,11 @@ export const exerciseList: Exercise[] = [
     muscles: [6, 22],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Bq6V2WLVl5I&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 633, end: 666 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Bq6V2WLVl5I&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 633,
+      end: 666,
+    },
     nameZh: '反握滑輪下拉',
     pushPull: 2,
     modality: 2,
@@ -1238,7 +1363,11 @@ export const exerciseList: Exercise[] = [
     level: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit', start: 347, end: 376 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit',
+      start: 347,
+      end: 376,
+    },
     pushPull: 1,
     nameEn: 'Reverse Crunch',
     joint: 1,
@@ -1261,7 +1390,11 @@ export const exerciseList: Exercise[] = [
     muscles: [30, 9],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit', start: 96, end: 126 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit',
+      start: 96,
+      end: 126,
+    },
     upperLowerCore: 1,
     muscles: [2, 16, 17],
     modality: 1,
@@ -1273,7 +1406,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit', start: 83, end: 95 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit',
+      start: 83,
+      end: 95,
+    },
     joint: 1,
     modality: 1,
     muscles: [5, 20],
@@ -1307,7 +1444,11 @@ export const exerciseList: Exercise[] = [
     joint: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit', start: 243, end: 285 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit',
+      start: 243,
+      end: 285,
+    },
     upperLowerCore: 2,
     muscles: [6, 22],
     id: 183,
@@ -1330,7 +1471,11 @@ export const exerciseList: Exercise[] = [
     nameZh: 'V-Bar 三頭肌下推',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit', start: 340, end: 385 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit',
+      start: 340,
+      end: 385,
+    },
     joint: 1,
     modality: 1,
     upperLowerCore: 2,
@@ -1397,7 +1542,11 @@ export const exerciseList: Exercise[] = [
     muscles: [2, 16, 17],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=wmAXnzLD5nY&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 80, end: 223 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=wmAXnzLD5nY&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 80,
+      end: 223,
+    },
     upperLowerCore: 2,
     joint: 1,
     id: 196,
@@ -1409,7 +1558,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 99, end: 108 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 99,
+      end: 108,
+    },
     modality: 1,
     joint: 2,
     level: 2,
@@ -1465,7 +1618,11 @@ export const exerciseList: Exercise[] = [
     id: 180,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 17, end: 41 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 17,
+      end: 41,
+    },
     pushPull: 1,
     modality: 2,
     nameEn: 'Cable Crossover',
@@ -1565,7 +1722,11 @@ export const exerciseList: Exercise[] = [
     id: 123,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=T-o_iSdDfeU&ab_channel=KosmoFit', start: 330, end: 346 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=T-o_iSdDfeU&ab_channel=KosmoFit',
+      start: 330,
+      end: 346,
+    },
     pushPull: 2,
     level: 2,
     muscles: [30, 3],
@@ -1643,7 +1804,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '仰臥機械式深蹲',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit', start: 295, end: 330 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=vC9c7Ubmo1Q&ab_channel=KosmoFit',
+      start: 295,
+      end: 330,
+    },
     muscles: [2, 16, 17],
     nameEn: 'Machine Row',
     modality: 3,
@@ -1710,7 +1875,11 @@ export const exerciseList: Exercise[] = [
     modality: 3,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=c0jejD_2W-w&ab_channel=KosmoFit', start: 110, end: 209 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=c0jejD_2W-w&ab_channel=KosmoFit',
+      start: 110,
+      end: 209,
+    },
     pushPull: 1,
     upperLowerCore: 2,
     muscles: [6, 22],
@@ -1744,7 +1913,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '槓鈴哈克深蹲',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=xbuegWdo5s8&t=152s&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 118, end: 164 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=xbuegWdo5s8&t=152s&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 118,
+      end: 164,
+    },
     pushPull: 2,
     nameEn: 'Close-Grip Lat Pulldown',
     joint: 1,
@@ -1833,7 +2006,11 @@ export const exerciseList: Exercise[] = [
     muscles: [30, 3],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 410, end: 474 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 410,
+      end: 474,
+    },
     muscles: [30, 3],
     nameZh: '啞鈴集中彎舉',
     id: 70,
@@ -1856,7 +2033,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 78, end: 97 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Ufw6TSuesV0&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 78,
+      end: 97,
+    },
     joint: 2,
     nameEn: 'Rope Cable Curl',
     id: 93,
@@ -1868,7 +2049,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '雙頭繩索滑輪彎舉',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 62, end: 122 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 62,
+      end: 122,
+    },
     muscles: [5, 20],
     modality: 3,
     joint: 1,
@@ -1891,7 +2076,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '仰臥起坐',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=71UofCP10lc&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 200, end: 222 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=71UofCP10lc&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 200,
+      end: 222,
+    },
     joint: 1,
     nameZh: '滑輪下拉',
     muscles: [2, 16],
@@ -1914,7 +2103,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '交替腿部伸展',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=KijJcR7SOBo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 127, end: 195 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=KijJcR7SOBo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 127,
+      end: 195,
+    },
     modality: 1,
     level: 3,
     upperLowerCore: 1,
@@ -1926,7 +2119,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '反握引體向上',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 169, end: 226 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 169,
+      end: 226,
+    },
     muscles: [8, 24, 26],
     nameEn: 'Dumbbell Lateral Raise',
     upperLowerCore: 1,
@@ -1960,7 +2157,11 @@ export const exerciseList: Exercise[] = [
     joint: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 53, end: 85 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 53,
+      end: 85,
+    },
     modality: 1,
     nameEn: 'Dumbbell Shoulder Press',
     level: 2,
@@ -1983,7 +2184,11 @@ export const exerciseList: Exercise[] = [
     modality: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=71UofCP10lc&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 121, end: 173 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=71UofCP10lc&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 121,
+      end: 173,
+    },
     pushPull: 2,
     id: 37,
     modality: 1,
@@ -2028,7 +2233,11 @@ export const exerciseList: Exercise[] = [
     modality: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=DqpQIITg6ZY&ab_channel=KosmoFit', start: 205, end: 291 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=DqpQIITg6ZY&ab_channel=KosmoFit',
+      start: 205,
+      end: 291,
+    },
     level: 1,
     joint: 1,
     muscles: [2, 16, 17],
@@ -2051,7 +2260,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=coDGzOOxPk8&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 305, end: 338 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=coDGzOOxPk8&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 305,
+      end: 338,
+    },
     modality: 1,
     nameZh: '坐姿小腿上提',
     pushPull: 1,
@@ -2107,7 +2320,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '藥球 V 型上舉',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=n9i40D3y8jk&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness', start: 162, end: 172 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=n9i40D3y8jk&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness',
+      start: 162,
+      end: 172,
+    },
     level: 3,
     modality: 1,
     joint: 1,
@@ -2141,7 +2358,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '仰臥交替腿部彎舉',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 86, end: 140 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 86,
+      end: 140,
+    },
     pushPull: 2,
     upperLowerCore: 1,
     joint: 2,
@@ -2153,7 +2374,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Seated Dumbbell Curl',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8TRJI7g3pD0&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta', start: 223, end: 262 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8TRJI7g3pD0&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta',
+      start: 223,
+      end: 262,
+    },
     muscles: [30, 3],
     level: 3,
     id: 85,
@@ -2176,7 +2401,11 @@ export const exerciseList: Exercise[] = [
     pushPull: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=coDGzOOxPk8&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 178, end: 142 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=coDGzOOxPk8&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 178,
+      end: 142,
+    },
     id: 174,
     joint: 1,
     muscles: [6, 22],
@@ -2244,7 +2473,11 @@ export const exerciseList: Exercise[] = [
     level: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit', start: 142, end: 170 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit',
+      start: 142,
+      end: 170,
+    },
     nameZh: '上斜臀推',
     nameEn: 'Incline Hip Thrust',
     level: 3,
@@ -2366,7 +2599,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Lying Single-Arm Dumbbell Rear Delt Raise',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=EJNDwRMBQu0&ab_channel=KosmoFit', start: 226, end: 261 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=EJNDwRMBQu0&ab_channel=KosmoFit',
+      start: 226,
+      end: 261,
+    },
     pushPull: 2,
     nameZh: '單手俯身啞鈴槌式划船',
     level: 1,
@@ -2378,7 +2615,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=bZ0PvQhS20g&ab_channel=KosmoFit', start: 220, end: 298 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=bZ0PvQhS20g&ab_channel=KosmoFit',
+      start: 220,
+      end: 298,
+    },
     upperLowerCore: 2,
     id: 108,
     nameZh: '單腳啞鈴小腿上提',
@@ -2390,7 +2631,11 @@ export const exerciseList: Exercise[] = [
     modality: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit', start: 321, end: 347 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=gUZ6YuKlpFw&ab_channel=KosmoFit',
+      start: 321,
+      end: 347,
+    },
     id: 30,
     pushPull: 1,
     nameEn: 'Crunch',
@@ -2435,7 +2680,11 @@ export const exerciseList: Exercise[] = [
     joint: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ZZ3rmX8YvgM&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness', start: 120, end: 228 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ZZ3rmX8YvgM&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness',
+      start: 120,
+      end: 228,
+    },
     modality: 1,
     nameZh: '平板支撐 (腳趾)',
     upperLowerCore: 3,
@@ -2502,7 +2751,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 3,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8TRJI7g3pD0&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta', start: 305, end: 361 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8TRJI7g3pD0&ab_channel=%E7%87%9F%E9%A4%8A%E5%81%A5%E8%BA%AB%E8%91%9B%E6%A0%BCPeeta',
+      start: 305,
+      end: 361,
+    },
     nameZh: '機械式彎舉',
     modality: 3,
     nameEn: 'Machine Curl',
@@ -2536,7 +2789,11 @@ export const exerciseList: Exercise[] = [
     level: 3,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit', start: 295, end: 372 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=8Oht3nv_iDs&ab_channel=KosmoFit',
+      start: 295,
+      end: 372,
+    },
     modality: 1,
     muscles: [30, 9],
     level: 2,
@@ -2592,7 +2849,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Single-Leg Barbell Squat',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=fRvUXUPNO0I&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness', start: 44, end: 245 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=fRvUXUPNO0I&ab_channel=%E8%B6%85%E6%A0%B8%E5%BF%83%E5%81%A5%E8%BA%AB%E4%B8%AD%E5%BF%83HypercoreFitness',
+      start: 44,
+      end: 245,
+    },
     nameEn: 'Lying Hip Thrust',
     upperLowerCore: 3,
     muscles: [1, 12],
@@ -2736,7 +2997,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '板凳支撐',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=1k-Sfc8nbv0&ab_channel=KosmoFit', start: 132, end: 328 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=1k-Sfc8nbv0&ab_channel=KosmoFit',
+      start: 132,
+      end: 328,
+    },
     id: 208,
     level: 3,
     nameZh: '槓鈴肩推',
@@ -2814,7 +3079,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '仰臥三頭肌伸展',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=K7BAXitydQ0&t=170s&ab_channel=KosmoFit', start: 103, end: 125 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=K7BAXitydQ0&t=170s&ab_channel=KosmoFit',
+      start: 103,
+      end: 125,
+    },
     upperLowerCore: 3,
     id: 16,
     nameEn: 'Trunk Rotation',
@@ -2848,7 +3117,11 @@ export const exerciseList: Exercise[] = [
     nameZh: '坐姿小腿上提',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 150, end: 155 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=qOtplIldWFo&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 150,
+      end: 155,
+    },
     level: 3,
     muscles: [30, 3],
     nameEn: 'Spider Curl',
@@ -2871,7 +3144,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=m-6lp45V5eQ&ab_channel=%E6%9C%89%E8%82%8C%E5%8B%B5', start: 245, end: 256 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=m-6lp45V5eQ&ab_channel=%E6%9C%89%E8%82%8C%E5%8B%B5',
+      start: 245,
+      end: 256,
+    },
     id: 3,
     modality: 1,
     joint: 1,
@@ -2905,7 +3182,11 @@ export const exerciseList: Exercise[] = [
     muscles: [2, 16],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=bZ0PvQhS20g&ab_channel=KosmoFit', start: 165, end: 204 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=bZ0PvQhS20g&ab_channel=KosmoFit',
+      start: 165,
+      end: 204,
+    },
     muscles: [6, 22],
     modality: 1,
     nameEn: 'Dumbbell Lunge',
@@ -2928,7 +3209,11 @@ export const exerciseList: Exercise[] = [
     modality: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=m-6lp45V5eQ&ab_channel=%E6%9C%89%E8%82%8C%E5%8B%B5', start: 35, end: 192 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=m-6lp45V5eQ&ab_channel=%E6%9C%89%E8%82%8C%E5%8B%B5',
+      start: 35,
+      end: 192,
+    },
     joint: 1,
     level: 1,
     id: 29,
@@ -2940,7 +3225,11 @@ export const exerciseList: Exercise[] = [
     modality: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 306, end: 363 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 306,
+      end: 363,
+    },
     id: 214,
     joint: 1,
     level: 2,
@@ -2952,7 +3241,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 1,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 178, end: 230 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=MzLZXUnekuI&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 178,
+      end: 230,
+    },
     id: 72,
     upperLowerCore: 1,
     muscles: [30, 3],
@@ -2964,7 +3257,11 @@ export const exerciseList: Exercise[] = [
     joint: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit', start: 278, end: 297 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=ikGe_-Wle8s&ab_channel=KosmoFit',
+      start: 278,
+      end: 297,
+    },
     upperLowerCore: 1,
     nameEn: 'Overhead Single-Arm Dumbbell Tricep Extension',
     joint: 2,
@@ -2987,7 +3284,11 @@ export const exerciseList: Exercise[] = [
     muscles: [30, 9],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=m-6lp45V5eQ&ab_channel=%E6%9C%89%E8%82%8C%E5%8B%B5', start: 226, end: 238 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=m-6lp45V5eQ&ab_channel=%E6%9C%89%E8%82%8C%E5%8B%B5',
+      start: 226,
+      end: 238,
+    },
     modality: 1,
     muscles: [1, 15],
     pushPull: 1,
@@ -2999,7 +3300,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Decline Crunch',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=Q5De1JlQGUk&t=3s&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 44, end: 123 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=Q5De1JlQGUk&t=3s&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 44,
+      end: 123,
+    },
     joint: 2,
     level: 3,
     modality: 2,
@@ -3044,7 +3349,11 @@ export const exerciseList: Exercise[] = [
     nameEn: 'Barbell Diagonal Lunge',
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=71UofCP10lc&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 65, end: 120 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=71UofCP10lc&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 65,
+      end: 120,
+    },
     modality: 1,
     joint: 1,
     pushPull: 2,
@@ -3056,7 +3365,11 @@ export const exerciseList: Exercise[] = [
     muscles: [2, 16],
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=coDGzOOxPk8&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A', start: 203, end: 223 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=coDGzOOxPk8&ab_channel=%E5%81%A5%E4%BA%BA%E8%93%8B%E4%BC%8A',
+      start: 203,
+      end: 223,
+    },
     id: 105,
     nameEn: 'Calf Raise - Standing',
     muscles: [4, 18],
@@ -3068,7 +3381,11 @@ export const exerciseList: Exercise[] = [
     upperLowerCore: 2,
   },
   {
-    video: { url: 'https://www.youtube.com/watch?v=c0jejD_2W-w&ab_channel=KosmoFit', start: 440, end: 490 },
+    video: {
+      url: 'https://www.youtube.com/watch?v=c0jejD_2W-w&ab_channel=KosmoFit',
+      start: 440,
+      end: 490,
+    },
     modality: 1,
     nameEn: 'Dumbbell Kickback',
     nameZh: '啞鈴後屈伸',

@@ -112,7 +112,11 @@ const AddExercise: React.FC<AddExerciseProps> = (props: AddExerciseProps) => {
 
   const handleConfirmSetExercise = (tempValue: SetExerciseValue) => {
     if (selectedExercise) {
-      const data = { id: UtilsService.getTimestamp(), exerciseId: selectedExercise.id, ...tempValue };
+      const data = {
+        id: UtilsService.getTimestamp(),
+        exerciseId: selectedExercise.id,
+        ...tempValue,
+      };
 
       props.onConfirm(data);
     }
@@ -159,11 +163,7 @@ const AddExercise: React.FC<AddExerciseProps> = (props: AddExerciseProps) => {
         </HCHeader>
       }
     >
-      <ExerciseList
-        data={result}
-        onClick={handleClickExercise}
-        onControl={handleControlExercise}
-      />
+      <ExerciseList data={result} onClick={handleClickExercise} onControl={handleControlExercise} />
 
       <FilterExercise
         show={isShowExerciseFilter}

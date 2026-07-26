@@ -6,7 +6,7 @@ import type { WorkoutPlanTemplateExercise } from '~/services/exercise';
 
 export enum SET_EXERCISE_ACTION {
   ADD = 'add',
-  EDIT = 'edit'
+  EDIT = 'edit',
 }
 
 export type SetExerciseValue = Omit<WorkoutPlanTemplateExercise, 'id' | 'exerciseId'>;

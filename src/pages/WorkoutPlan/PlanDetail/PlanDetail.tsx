@@ -168,7 +168,9 @@ const PlanDetail: React.FC = () => {
   };
 
   const handleConfirmAddExercise = (data: AddExerciseValue) => {
-    const rawExerciseList = ExerciseService.transPlanToRawData(selectedPlan).exerciseList.concat([data,]);
+    const rawExerciseList = ExerciseService.transPlanToRawData(selectedPlan).exerciseList.concat([
+      data,
+    ]);
 
     ExerciseService.addExerciseToPlan(selectedPlan.id, rawExerciseList)
       .then(() => {
@@ -259,16 +261,27 @@ const PlanDetail: React.FC = () => {
 
   const handleConfirmEditExercise = async (value: SetExerciseValue) => {
     if (selectedExercise) {
-      const newExerciseList = plan.exerciseList.map(item => item.id === selectedExercise.id ? { ...item, sets: value.sets, reps: value.reps } : item);
-      console.log('123123123123123123123123', '123123123123123123123123', '123123123123123123123123', '123123123123123123123123', '123123123123123123123123', '123123123123123123123123', '123123123123123123123123');
+      const newExerciseList = plan.exerciseList.map((item) =>
+        item.id === selectedExercise.id ? { ...item, sets: value.sets, reps: value.reps } : item,
+      );
+      console.log(
+        '123123123123123123123123',
+        '123123123123123123123123',
+        '123123123123123123123123',
+        '123123123123123123123123',
+        '123123123123123123123123',
+        '123123123123123123123123',
+        '123123123123123123123123',
+      );
 
-      await ExerciseService.updatePlan(plan.id as string, { exerciseList: newExerciseList })
-        .then(() => {
-          setPlan(preState => ({
+      await ExerciseService.updatePlan(plan.id as string, { exerciseList: newExerciseList }).then(
+        () => {
+          setPlan((preState) => ({
             ...preState,
-            exerciseList: newExerciseList
+            exerciseList: newExerciseList,
           }));
-        });
+        },
+      );
     }
 
     setShowEditExercise(false);
@@ -453,7 +466,7 @@ const PlanDetail: React.FC = () => {
         exercise={selectedExercise}
         onClose={handleCloseExerciseDetail}
         onEdit={handleEditExerciseDetail}
-      // onConfirm={handleConfirmExerciseDetail}
+        // onConfirm={handleConfirmExerciseDetail}
       />
 
       {/* Edit Exercise */}
@@ -481,7 +494,12 @@ const PlanDetail: React.FC = () => {
       )}
 
       {/* Add Exercise */}
-      <AddExercise isShow={isShowAddExercise} type={ADD_EXERCISE_TYPE.PLAN} onClose={handleCloseAddExercise} onConfirm={handleConfirmAddExercise} />
+      <AddExercise
+        isShow={isShowAddExercise}
+        type={ADD_EXERCISE_TYPE.PLAN}
+        onClose={handleCloseAddExercise}
+        onConfirm={handleConfirmAddExercise}
+      />
       <HCSnackBar ref={snackBarRef} />
     </Layout>
   );

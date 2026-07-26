@@ -17,55 +17,55 @@ import AddRecord from '~/pages/WorkoutPlan/AddRecord';
 import CompletedRecord from '~/pages/WorkoutPlan/CompletedRecord';
 
 const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <App />,
+  {
+    path: '/',
+    element: <App />,
+    children: [
+      {
+        path: '',
+        element: <Welcome />,
+        children: [{ path: '*', element: <Navigate to='loading' replace /> }],
+      },
+      {
+        path: 'onboarding',
+        element: <Onboarding />,
+      },
+      {
+        path: 'workout-plan',
+        element: <WorkoutPlan />,
         children: [
-            {
-                path: '',
-                element: <Welcome />,
-                children: [{ path: '*', element: <Navigate to='loading' replace /> }],
-            },
-            {
-                path: 'onboarding',
-                element: <Onboarding />,
-            },
-            {
-                path: 'workout-plan',
-                element: <WorkoutPlan />,
-                children: [
-                    { path: '*', element: <Navigate to='Plan' replace /> },
-                    { index: true, element: <Plan /> },
-                    {
-                        path: ':planId',
-                        element: <PlanDetail />,
-                    },
-                    {
-                        path: ':planId/:exerciseId',
-                        element: <PlanDetail />,
-                    },
-                    {
-                        path: ':planId/record',
-                        element: <AddRecord />,
-                    },
-                    {
-                        path: 'exercises',
-                        element: <Exercises />,
-                        children: [
-                            {
-                                path: ':exerciseId',
-                                element: <Exercises />,
-                            },
-                        ],
-                    },
-                    {
-                        path: ':planId/record/:recordId',
-                        element: <CompletedRecord />,
-                    },
-                ],
-            },
+          { path: '*', element: <Navigate to='Plan' replace /> },
+          { index: true, element: <Plan /> },
+          {
+            path: ':planId',
+            element: <PlanDetail />,
+          },
+          {
+            path: ':planId/:exerciseId',
+            element: <PlanDetail />,
+          },
+          {
+            path: ':planId/record',
+            element: <AddRecord />,
+          },
+          {
+            path: 'exercises',
+            element: <Exercises />,
+            children: [
+              {
+                path: ':exerciseId',
+                element: <Exercises />,
+              },
+            ],
+          },
+          {
+            path: ':planId/record/:recordId',
+            element: <CompletedRecord />,
+          },
         ],
-    },
+      },
+    ],
+  },
 ]);
 
 export default router;

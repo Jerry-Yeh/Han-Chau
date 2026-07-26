@@ -19,7 +19,6 @@ const Accordion: React.FC<AccordionProps> = ({
     setCollapsed((status) => !status);
   };
 
-
   useEffect(() => {
     if (collapsed) {
       setContentHeightStyle(`10000px`);
@@ -33,8 +32,9 @@ const Accordion: React.FC<AccordionProps> = ({
       <div
         onClick={switchStatus}
         aria-hidden='true'
-        className={`w-full flex justify-between cursor-pointer ${size === ACCORDION_SIZE.m && 'py-3'
-          }`}
+        className={`w-full flex justify-between cursor-pointer ${
+          size === ACCORDION_SIZE.m && 'py-3'
+        }`}
       >
         <div className='flex items-center'>
           {size === ACCORDION_SIZE.m && (

@@ -66,9 +66,11 @@ export default class ExerciseService {
   }
 
   static async addPlan(workoutPlan: WorkoutPlanTemplate): Promise<string> {
-    return await addDoc(collection(FirebaseService.db, 'workoutPlans'), workoutPlan).then((response) => {
-      return response.id;
-    });
+    return await addDoc(collection(FirebaseService.db, 'workoutPlans'), workoutPlan).then(
+      (response) => {
+        return response.id;
+      },
+    );
   }
 
   static async queryPlanList(userId: string): Promise<WorkoutPlanTemplate[]> {
@@ -198,8 +200,9 @@ export default class ExerciseService {
   }
 
   static getExerciseImageUrl(imageName: string): string {
-    return `https://storage.cloud.google.com/${import.meta.env.VITE_STORAGE_BUCKET
-      }/exercise/${imageName}`;
+    return `https://storage.cloud.google.com/${
+      import.meta.env.VITE_STORAGE_BUCKET
+    }/exercise/${imageName}`;
   }
 
   /** Record */
@@ -219,11 +222,9 @@ export default class ExerciseService {
     return { id, ...snapshot.data() } as WorkoutRecord;
   }
 
-  static addExerciseToRecord() {
+  static addExerciseToRecord() {}
 
-  }
+  static editExerciseInRecord() {}
 
-  static editExerciseInRecord() { }
-
-  static deleteExerciseInRecord() { }
+  static deleteExerciseInRecord() {}
 }
