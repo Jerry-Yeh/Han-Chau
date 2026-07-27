@@ -6,16 +6,16 @@ import {
   getRedirectResult,
   signInWithPopup,
 } from 'firebase/auth';
-import { setDoc, doc, getDoc } from 'firebase/firestore';
 
-import FirebaseService from './firebase';
-// import { parseJwt } from './utilities';
+import api from './api';
 import { LOGIN } from '~/enums/user';
 
 import type { User } from '~/typings/user';
 
 export default class AuthService {
-  static auth = getAuth();
+  static get auth() {
+    return getAuth();
+  }
 
   static setSignInType = (type: LOGIN) => {
     localStorage.setItem('signInType', type.toString());
@@ -93,12 +93,11 @@ export default class AuthService {
   // };
 
   static saveUser = async (user: User) => {
-    await setDoc(doc(FirebaseService.db, 'users', user.id as string), user);
+    await api.post('/api/users', user);
   };
 
-  static async queryUser(userId: string): Promise<User> {
-    const snapshot = await getDoc(doc(FirebaseService.db, 'users', userId));
-
-    return snapshot.data() as User;
+  static async queryUser(userId: string): Promise<User | null> {
+    const { data } = await api.get(`/api/users/${userId}`).catch(() => ({ data: null }));
+    return data;
   }
 }
