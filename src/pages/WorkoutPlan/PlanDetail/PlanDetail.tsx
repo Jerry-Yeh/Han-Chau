@@ -1,7 +1,6 @@
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PencilIcon, TrashIcon, PlusSmallIcon } from '@heroicons/react/24/outline';
-import { useAppSelector, useAppDispatch } from '~/store/hook';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import HCHeader, { HCHeaderRegion } from '~/components/Header';
@@ -36,13 +35,9 @@ import Upper from '~/assets/img/exercise/upper.png';
 
 const PlanDetail: React.FC = () => {
   const { t } = useTranslation('translation', { keyPrefix: 'exercise.plan.detail' });
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const { exerciseId } = useParams();
-  const user = useAppSelector((state) => state.user.user);
-  const selectedPlan = useAppSelector((state) => state.exercise.selectedPlan);
-
   const [plan, setPlan] = useUrlPlan();
   const [_, updatePlanList] = usePlanList();
 
@@ -50,18 +45,9 @@ const PlanDetail: React.FC = () => {
     if (!plan) {
       navigate(-1);
     }
-
-    dispatch({
-      type: 'exercise/setSelectedPlan',
-      payload: plan,
-    });
-  }, [plan, navigate, dispatch]);
+  }, [plan, navigate]);
 
   const handleClickPrevious = () => {
-    dispatch({
-      type: 'exercise/resestSelectedPlan',
-      payload: user.id,
-    });
     navigate('/workout-plan');
   };
 
@@ -146,10 +132,6 @@ const PlanDetail: React.FC = () => {
     if (plan.id) {
       ExerciseService.deletePlan(plan.id);
     }
-    dispatch({
-      type: 'exercise/resestSelectedPlan',
-      payload: user.id,
-    });
     setShowDeletePlan(false);
     navigate('/workout-plan');
   };
@@ -168,34 +150,29 @@ const PlanDetail: React.FC = () => {
   };
 
   const handleConfirmAddExercise = (data: AddExerciseValue) => {
-    const rawExerciseList = ExerciseService.transPlanToRawData(selectedPlan).exerciseList.concat([
-      data,
-    ]);
+    const rawExerciseList = ExerciseService.transPlanToRawData(plan).exerciseList.concat([data]);
 
-    ExerciseService.addExerciseToPlan(selectedPlan.id, rawExerciseList)
+    ExerciseService.addExerciseToPlan(plan.id, rawExerciseList)
       .then(() => {
-        const newExerciseList = selectedPlan.exerciseList.concat([
+        const newExerciseList = plan.exerciseList.concat([
           ExerciseService.transExerciseFromRawData(data),
         ]);
 
-        dispatch({
-          type: 'exercise/setSelectedPlan',
-          payload: {
-            ...selectedPlan,
-            exerciseList: newExerciseList,
-            ...ExerciseService.calculatePlan(newExerciseList),
-          },
-        });
+        setPlan((prev) => ({
+          ...prev,
+          exerciseList: newExerciseList,
+          ...ExerciseService.calculatePlan(newExerciseList),
+        }));
 
         snackBarRef.current?.open({
           type: 'success',
-          content: t('snack-bar.success', { name: selectedPlan.name }),
+          content: t('snack-bar.success', { name: plan.name }),
         });
       })
       .catch(() => {
         snackBarRef.current?.open({
           type: 'error',
-          content: t('snack-bar.error', { name: selectedPlan.name }),
+          content: t('snack-bar.error', { name: plan.name }),
         });
       });
   };
@@ -264,16 +241,6 @@ const PlanDetail: React.FC = () => {
       const newExerciseList = plan.exerciseList.map((item) =>
         item.id === selectedExercise.id ? { ...item, sets: value.sets, reps: value.reps } : item,
       );
-      console.log(
-        '123123123123123123123123',
-        '123123123123123123123123',
-        '123123123123123123123123',
-        '123123123123123123123123',
-        '123123123123123123123123',
-        '123123123123123123123123',
-        '123123123123123123123123',
-      );
-
       await ExerciseService.updatePlan(plan.id as string, { exerciseList: newExerciseList }).then(
         () => {
           setPlan((preState) => ({
@@ -470,18 +437,19 @@ const PlanDetail: React.FC = () => {
       />
 
       {/* Edit Exercise */}
-      {selectedExercise && (
+      {/* {selectedExercise && (
         <SetExercise
           show={isShowEditExercise}
           exercise={selectedExercise}
           action={SET_EXERCISE_ACTION.EDIT}
+          planName={plan.name}
           sets={selectedExercise.sets}
           reps={selectedExercise.reps}
           onClose={handleCloseEditExercise}
           onConfirm={handleConfirmEditExercise}
           onPrevious={handlePreviousEditExercise}
         />
-      )}
+      )} */}
 
       {/* Delete Exercise */}
       {selectedExercise && (

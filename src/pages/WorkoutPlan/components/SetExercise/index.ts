@@ -16,6 +16,7 @@ export interface SetExerciseProps {
   show: boolean;
   exercise: Exercise | CompleteExercise;
   action: SET_EXERCISE_ACTION;
+  planName: string;
   sets?: number;
   reps?: number;
   onClose: () => void;

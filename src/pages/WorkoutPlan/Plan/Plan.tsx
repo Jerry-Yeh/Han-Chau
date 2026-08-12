@@ -1,9 +1,8 @@
 import React, { useState, useEffect, Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector, useAppDispatch } from '~/store/hook';
+import { useAppSelector } from '~/store/hook';
 import { PlusIcon } from '@heroicons/react/20/solid';
 import { useNavigate } from 'react-router-dom';
-import { useMachine } from '@xstate/react';
 
 import HCSearchBar from '~/components/SearchBar';
 import HCPill, { PillItem, PillValue } from '~/components/Pill';
@@ -19,7 +18,6 @@ import HCHeader, { HCHeaderRegion } from '~/components/Header';
 
 import usePlanList from '~/hooks/exercise/usePlanList';
 import useDisableBackgroundEvents from '~/hooks/utils/useDisableBackgroundEvent';
-import { machine } from '~/state/machine';
 
 import type { ListItemType } from '~/components/List';
 import type { WorkoutPlan } from '~/pages/WorkoutPlan/interface';
@@ -28,22 +26,15 @@ import EmptyFitnessPlan from '~/assets/img/empty-fitnessplan.svg';
 
 const Plan: React.FC = () => {
   const { t } = useTranslation('translation', { keyPrefix: 'exercise' });
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const [_, send] = useMachine(machine);
 
   const user = useAppSelector((state) => state.user.user);
   const [planList] = usePlanList();
-  const selectedPlan = useAppSelector((state) => state.exercise.selectedPlan);
 
   const handleClickItem = (item: ListItemType) => {
     const clickedPlan = planList.find((plan) => plan.id === item.key);
 
     if (clickedPlan) {
-      dispatch({
-        type: 'exercise/setSelectedPlan',
-        payload: clickedPlan,
-      });
       navigate(`${clickedPlan.id}`);
     }
   };
@@ -75,33 +66,22 @@ const Plan: React.FC = () => {
 
   /** Create plan */
   const [isShowCreatePlan, setShowCreatePlan] = useState(false);
+  const [planName, setPlanName] = useState('');
 
   const handleCloseCreatePlan = () => {
     setShowCreatePlan(false);
-    dispatch({
-      type: 'exercise/setSelectedPlan',
-      payload: {
-        ...selectedPlan,
-        name: '',
-      },
-    });
+    setPlanName('');
   };
 
   const handleCreatePlan = async () => {
     if (user.id) {
-      const { id: _id, ...rest } = ExerciseService.transPlanToRawData(selectedPlan);
-      const id = await ExerciseService.addPlan({ ...rest, userId: user.id });
-
-      dispatch({
-        type: 'exercise/setSelectedPlan',
-        payload: {
-          ...selectedPlan,
-          id,
-        },
+      const id = await ExerciseService.addPlan({
+        userId: user.id,
+        name: planName,
+        exerciseList: [],
       });
 
-      send('CREATE.PLAN');
-
+      setPlanName('');
       setShowCreatePlan(false);
       navigate(`${id}`);
     }
@@ -181,6 +161,8 @@ const Plan: React.FC = () => {
 
       <CreatePlan
         show={isShowCreatePlan}
+        name={planName}
+        onChangeName={setPlanName}
         onClose={handleCloseCreatePlan}
         onConfirm={handleCreatePlan}
       />

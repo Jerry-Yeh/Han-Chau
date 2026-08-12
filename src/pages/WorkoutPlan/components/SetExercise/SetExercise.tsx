@@ -16,6 +16,7 @@ const SetExercise: React.FC<SetExerciseProps> = ({
   show,
   exercise,
   action,
+  planName,
   sets,
   reps,
   onClose,
@@ -31,7 +32,6 @@ const SetExercise: React.FC<SetExerciseProps> = ({
     reps: reps ? reps : 0,
   });
   const [isDisabled, setDisabled] = useState(false);
-  const selectedPlan = useAppSelector((state) => state.exercise.selectedPlan);
   const [isOpenAbandon, setOpenAbandon] = useState(false);
   const [modalContext, setModalContext] = useState({
     title: '',
@@ -101,7 +101,7 @@ const SetExercise: React.FC<SetExerciseProps> = ({
         prefix={!!onPrevious}
         footer={
           <HCButton color='primary' disabled={isDisabled} onClick={handleConfirm}>
-            {t(`${action}.confirm`, { name: selectedPlan.name })}
+            {t(`${action}.confirm`, { name: planName })}
           </HCButton>
         }
         onClose={handleClose}

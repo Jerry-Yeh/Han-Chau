@@ -1,8 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-import { MUSCLES, CHALLENGE } from '~/enums/exercise';
-
-import type { WorkoutPlan } from '~/pages/WorkoutPlan/interface';
+import { MUSCLES } from '~/enums/exercise';
 
 import Abdominals from '~/assets/img/muscle-group/abdominals.png';
 import Back from '~/assets/img/muscle-group/back.png';
@@ -14,7 +12,6 @@ import Calves from '~/assets/img/muscle-group/calves.png';
 
 export interface ExerciseState {
   muscleGroupImages: Partial<Record<MUSCLES, string>>;
-  selectedPlan: WorkoutPlan;
 }
 
 const initialState: ExerciseState = {
@@ -27,38 +24,12 @@ const initialState: ExerciseState = {
     [MUSCLES.LEGS]: Legs,
     [MUSCLES.CLAVES]: Calves,
   },
-  selectedPlan: {
-    id: '',
-    userId: '',
-    name: '',
-    challenge: CHALLENGE.DEFAULT,
-    upperLowerCoreList: [],
-    modalityList: [],
-    exerciseList: [],
-  },
 };
 
 const exerciseSlice = createSlice({
   name: 'exercise',
   initialState,
-  reducers: {
-    setSelectedPlan(state, action) {
-      state.selectedPlan = action.payload;
-    },
-    resestSelectedPlan(state, action) {
-      state.selectedPlan = {
-        id: '',
-        userId: action.payload,
-        name: '',
-        challenge: CHALLENGE.DEFAULT,
-        upperLowerCoreList: [],
-        modalityList: [],
-        exerciseList: [],
-      };
-    },
-  },
+  reducers: {},
 });
-
-// export const {} = exerciseSlice.actions;
 
 export default exerciseSlice.reducer;
