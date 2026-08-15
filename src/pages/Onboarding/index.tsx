@@ -120,8 +120,8 @@ const Onboarding: React.FC<Props> = () => {
 
       const id = firebaseUser.uid;
       flushSync(() => setStage(Stage.RESULTS));
-      dispatch(setUser({ id }));
-      await AuthService.saveUser({ ...user, id });
+      const savedUser = await AuthService.saveUser({ ...user, id });
+      dispatch(setUser(savedUser));
     });
     return unsubscribe;
   }, [user, dispatch]);

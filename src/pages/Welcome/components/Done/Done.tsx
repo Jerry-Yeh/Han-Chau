@@ -46,9 +46,15 @@ const Done: React.FC<Props> = () => {
 
   const handleGoogleSignIn = async () => {
     const result = await AuthService.signInWithGoogle();
-    if (result) {
-      const user = await AuthService.queryUser(result.user.uid);
-      if (user) dispatch(setUser(user));
+
+    if (!result) return;
+
+    const user = await AuthService.queryUser(result.user.uid);
+
+    if (user) {
+      dispatch(setUser(user));
+    } else {
+      navigate('/onboarding');
     }
   };
 
