@@ -20,7 +20,7 @@ const usePlanList = () => {
     if (user.id) {
       dispatch({ type: 'loading/setShow', payload: true });
       try {
-        const data = await ExerciseService.queryPlanList(user.id);
+        const data = await ExerciseService.queryPlanList();
         setPlanList(data.map((item) => ExerciseService.transPlanFromRawData(item)));
         send('SUCCESS');
       } finally {

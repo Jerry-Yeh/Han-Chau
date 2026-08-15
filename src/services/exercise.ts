@@ -78,12 +78,7 @@ export default class ExerciseService {
     return data.id;
   }
 
-  static async queryPlanList(userId: string): Promise<WorkoutPlanTemplate[]> {
-    // const snapshot = await getDocs(
-    //   query(collection(FirebaseService.db, 'workoutPlans'), where('userId', '==', userId)),
-    // );
-
-    // return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })) as WorkoutPlanTemplate[];
+  static async queryPlanList(): Promise<WorkoutPlanTemplate[]> {
     const { data } = await api.get('/api/workout-plans');
     return data;
   }
