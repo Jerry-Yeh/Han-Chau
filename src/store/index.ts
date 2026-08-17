@@ -1,5 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { persistStore } from 'redux-persist';
+import { persistStore, persistReducer } from 'redux-persist';
+import storage from 'redux-persist/lib/storage';
 import { combineReducers } from 'redux';
 import thunk from 'redux-thunk';
 
@@ -15,8 +16,10 @@ const rootReducer = combineReducers({
   loading: loadingReducer,
 });
 
+const persistConfig = { key: 'root', storage, blacklist: ['user'] };
+
 export const store = configureStore({
-  reducer: rootReducer,
+  reducer: persistReducer(persistConfig, rootReducer),
   middleware: [thunk],
 });
 
