@@ -116,7 +116,7 @@ const Onboarding: React.FC<Props> = () => {
   /** Register and redirect */
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(AuthService.auth, async (firebaseUser) => {
-      if (!firebaseUser || user.id) return;
+      if (!firebaseUser || user.id || stage !== Stage.LOGIN) return;
 
       const id = firebaseUser.uid;
       flushSync(() => setStage(Stage.RESULTS));
@@ -124,7 +124,7 @@ const Onboarding: React.FC<Props> = () => {
       dispatch(setUser(savedUser));
     });
     return unsubscribe;
-  }, [user, dispatch]);
+  }, [user, dispatch, stage]);
 
   return (
     <div className='bg-secondary h-full'>

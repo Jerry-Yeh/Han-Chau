@@ -1,6 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { persistReducer, persistStore } from 'redux-persist';
-import storage from 'redux-persist/lib/storage';
+import { persistStore } from 'redux-persist';
 import { combineReducers } from 'redux';
 import thunk from 'redux-thunk';
 
@@ -9,11 +8,8 @@ import userReducer from './features/user';
 import exerciseReducer from './features/exercise';
 import loadingReducer from './features/loading';
 
-const rootPersistConfig = { key: 'root', storage };
-const userPersistConfig = { key: 'user', storage };
-
 const rootReducer = combineReducers({
-  user: persistReducer(userPersistConfig, userReducer),
+  user: userReducer,
   language: languageReducer,
   exercise: exerciseReducer,
   loading: loadingReducer,
@@ -28,5 +24,3 @@ export const persistor = persistStore(store);
 
 export type AppDispatch = typeof store.dispatch;
 export type RootState = ReturnType<typeof store.getState>;
-
-export default persistReducer(rootPersistConfig, rootReducer);

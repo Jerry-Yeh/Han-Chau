@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { onAuthStateChanged } from 'firebase/auth';
 import { useTranslation } from 'react-i18next';
-import { useAppDispatch } from '~/store/hook';
 
 import HCHeader from '~/components/Header';
 import HCCarousel from '~/components/Carousel';
@@ -11,7 +9,6 @@ import HCBottomSheet from '~/components/BottomSheet';
 import HCDivider from '~/components/Divider';
 import UtilsService from '~/services/utils';
 import AuthService from '~/services/auth';
-import { setUser } from '~/store/features/user';
 
 import logo from '~/assets/img/logo.svg';
 import google from '~/assets/img/google.svg';
@@ -31,7 +28,6 @@ const Done: React.FC<Props> = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
-  const dispatch = useAppDispatch();
 
   const [showActions, setShowActions] = useState(false);
   const [displayClass, setDisplayClass] = useState('hidden');
@@ -45,17 +41,8 @@ const Done: React.FC<Props> = () => {
   };
 
   const handleGoogleSignIn = async () => {
-    const result = await AuthService.signInWithGoogle();
-
-    if (!result) return;
-
-    const user = await AuthService.queryUser(result.user.uid);
-
-    if (user) {
-      dispatch(setUser(user));
-    } else {
-      navigate('/onboarding');
-    }
+    await AuthService.signInWithGoogle();
+    // App.tsx 的 onAuthStateChanged 接手後續處理
   };
 
   const handleShowActions = () => {
@@ -68,16 +55,6 @@ const Done: React.FC<Props> = () => {
       handleShowActions();
     }
   }, [location.state]);
-
-  useEffect(() => {
-    if (import.meta.env.DEV) return;
-    const unsubscribe = onAuthStateChanged(AuthService.auth, async (firebaseUser) => {
-      if (!firebaseUser) return;
-      const user = await AuthService.queryUser(firebaseUser.uid);
-      if (user) dispatch(setUser(user));
-    });
-    return unsubscribe;
-  }, [dispatch]);
 
   return (
     <div className='bg-secondary h-screen flex flex-col relative'>
