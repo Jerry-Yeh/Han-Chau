@@ -6,7 +6,6 @@ import type { Nullable } from '~/typings/utils';
 
 export interface WorkoutPlan {
   id: string;
-  userId: string;
   name: string;
   challenge: CHALLENGE; // Calculated from the exercise in the exercise list.
   upperLowerCoreList: UPPERLOWERCORE[]; // According to the 'upperLowerCore' included in the exercise list.

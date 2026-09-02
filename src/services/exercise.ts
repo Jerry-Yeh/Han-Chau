@@ -1,8 +1,5 @@
 import {
-  query,
   collection,
-  getDocs,
-  where,
   addDoc,
   doc,
   deleteDoc,
@@ -31,7 +28,6 @@ export interface WorkoutPlanTemplateExercise {
 
 export interface WorkoutPlanTemplate {
   id?: string;
-  userId: string;
   name: string;
   exerciseList: WorkoutPlanTemplateExercise[];
 }
@@ -80,7 +76,7 @@ export default class ExerciseService {
 
   static async queryPlanList(): Promise<WorkoutPlanTemplate[]> {
     const { data } = await api.get('/api/workout-plans');
-    return data;
+    return data.data;
   }
 
   static async queryPlan(planId: string): Promise<WorkoutPlanTemplate> {
@@ -191,11 +187,10 @@ export default class ExerciseService {
 
   static transPlanToRawData(data: WorkoutPlan): WorkoutPlanTemplate {
     // To improve the clarity of database data.
-    const { id, userId, name, exerciseList } = data;
+    const { id, name, exerciseList } = data;
 
     return {
       id,
-      userId,
       name,
       exerciseList: exerciseList.map((item) => this.transExerciseToRawData(item)),
     };

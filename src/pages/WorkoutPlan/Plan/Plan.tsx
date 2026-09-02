@@ -76,7 +76,6 @@ const Plan: React.FC = () => {
   const handleCreatePlan = async () => {
     if (user.id) {
       const id = await ExerciseService.addPlan({
-        userId: user.id,
         name: planName,
         exerciseList: [],
       });
