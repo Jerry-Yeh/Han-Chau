@@ -2,7 +2,6 @@ import {
   collection,
   addDoc,
   doc,
-  deleteDoc,
   updateDoc,
   getDoc,
 } from 'firebase/firestore';
@@ -84,8 +83,8 @@ export default class ExerciseService {
     return data;
   }
 
-  static async deletePlan(planId: string) {
-    return await deleteDoc(doc(FirebaseService.db, 'workoutPlans', planId));
+  static async deletePlan(planId: string): Promise<void> {
+    await api.delete(`/api/workout-plans/${planId}`);
   }
 
   static async updatePlan(planId: string, plan: Partial<WorkoutPlan>) {

@@ -130,7 +130,7 @@ const PlanDetail: React.FC = () => {
 
   const handleConfirmDelete = async () => {
     if (plan.id) {
-      ExerciseService.deletePlan(plan.id);
+      await ExerciseService.deletePlan(plan.id);
     }
     setShowDeletePlan(false);
     navigate('/workout-plan');
