@@ -1,5 +1,4 @@
-import { LEVEL } from '../../enums/user';
-import { JOINT, UPPERLOWERCORE, MUSCLES, MODALITY, PULLPUSH } from '../../enums/exercise';
+import { LEVEL, JOINT, UPPERLOWERCORE, MUSCLES, MODALITY, PULLPUSH } from '../../enums/exercise';
 
 /**
  * chinese wording: joint[JOINT.MULTIPLE].zh

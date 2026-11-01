@@ -1,5 +1,4 @@
-import { UPPERLOWERCORE, MODALITY, CHALLENGE } from '~/enums/exercise';
-import { LEVEL } from '~/enums/user';
+import { UPPERLOWERCORE, MODALITY, CHALLENGE, LEVEL } from '~/enums/exercise';
 
 import type { CompleteExercise } from '~/services/exercise';
 import type { Nullable } from '~/typings/utils';

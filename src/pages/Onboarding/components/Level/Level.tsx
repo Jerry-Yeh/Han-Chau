@@ -37,7 +37,7 @@ const Level: React.FC<Props> = ({ toNext }) => {
   ];
 
   const onChangeHandler = (newValue: RadioValueType) => {
-    dispatch(setUser({ level: newValue as number }));
+    dispatch(setUser({ level: newValue as LEVEL }));
   };
 
   return (

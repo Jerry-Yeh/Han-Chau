@@ -117,7 +117,7 @@ const ExerciseFilter: React.FC<ExerciseFilterProps> = ({
           <HCRadioGroup
             value={tempFilter.level}
             options={levelOptions}
-            onChange={(value) => setTempFilter((prev) => ({ ...prev, level: value as number }))}
+            onChange={(value) => setTempFilter((prev) => ({ ...prev, level: value as LEVEL }))}
           />
         ),
       },
