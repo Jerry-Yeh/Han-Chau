@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
 import { getFirestore, collection, query, getDocs } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
 
@@ -13,6 +14,7 @@ export default class FirebaseService {
     measurementId: import.meta.env.VITE_MEASUREMENTID,
   };
   static app = initializeApp(this.firebaseConfig);
+  static auth = getAuth(this.app);
   static db = getFirestore(this.app);
   static functions = getFunctions(this.app);
 

@@ -1,5 +1,4 @@
 import {
-  getAuth,
   GoogleAuthProvider,
   FacebookAuthProvider,
   signInWithRedirect,
@@ -8,13 +7,14 @@ import {
 } from 'firebase/auth';
 
 import api from './api';
+import FirebaseService from './firebase';
 import { LOGIN } from '~/enums/user';
 
 import type { User } from '~/typings/user';
 
 export default class AuthService {
   static get auth() {
-    return getAuth();
+    return FirebaseService.auth;
   }
 
   static setSignInType = (type: LOGIN) => {
