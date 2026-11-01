@@ -80,9 +80,8 @@ export default class ExerciseService {
   }
 
   static async queryPlan(planId: string): Promise<WorkoutPlanTemplate> {
-    const snapshot = await getDoc(doc(FirebaseService.db, 'workoutPlans', planId));
-
-    return { id: planId, ...snapshot.data() } as WorkoutPlanTemplate;
+    const { data } = await api.get(`/api/workout-plans/${planId}`);
+    return data;
   }
 
   static async deletePlan(planId: string) {
