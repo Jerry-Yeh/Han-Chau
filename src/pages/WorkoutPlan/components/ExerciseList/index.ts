@@ -1,16 +1,16 @@
 import ExerciseList from './ExerciseList';
 
 import type { Exercise } from '~/static/exercise/data';
-import type { WorkoutPlanTemplateExercise } from '~/services/exercise';
+import type { CompleteExercise } from '~/services/exercise';
 
-export interface ExerciseListProps {
+export interface ExerciseListProps<T extends Exercise | CompleteExercise> {
   children?: React.ReactNode;
-  data: (Exercise | (WorkoutPlanTemplateExercise & Exercise))[];
+  data: T[];
   type?: 'add' | 'info';
   bleed?: boolean;
   title?: boolean;
-  onClick: (id: number) => void;
-  onControl: (id: number) => void;
+  onClick: (id: T['id']) => void;
+  onControl: (id: T['id']) => void;
 }
 
 export default ExerciseList;

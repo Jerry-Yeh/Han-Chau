@@ -19,11 +19,14 @@ import type { WorkoutPlan } from '~/pages/WorkoutPlan/interface';
 
 /** Workout plan */
 export interface WorkoutPlanTemplateExercise {
-  id: number;
+  id: string;
   exerciseId: number;
   sets: number;
   reps: number;
 }
+
+/** A Plan Exercise as sent to the backend, which generates its id. */
+export type PlanExerciseInput = Omit<WorkoutPlanTemplateExercise, 'id'>;
 
 export interface WorkoutPlanTemplate {
   id?: string;
@@ -68,7 +71,10 @@ export default class ExerciseService {
   //   );
   // }
 
-  static async addPlan(workoutPlan: Omit<WorkoutPlanTemplate, 'id'>): Promise<string> {
+  static async addPlan(workoutPlan: {
+    name: string;
+    exerciseList: PlanExerciseInput[];
+  }): Promise<string> {
     const { data } = await api.post('/api/workout-plans', workoutPlan);
     return data.id;
   }
@@ -87,28 +93,12 @@ export default class ExerciseService {
     await api.delete(`/api/workout-plans/${planId}`);
   }
 
-  static async updatePlan(planId: string, plan: Partial<WorkoutPlan>) {
-    return await updateDoc(doc(FirebaseService.db, 'workoutPlans', planId), plan);
-  }
-
-  static async addExerciseToPlan(planId: string, exerciseList: WorkoutPlanTemplateExercise[]) {
-    return await updateDoc(doc(FirebaseService.db, 'workoutPlans', planId), {
-      exerciseList,
-    });
-  }
-
-  static async editExerciseInPlan(planId: string, exerciseList: WorkoutPlanTemplateExercise[]) {
-    // Firestore can not edit specific data in an array.
-    return await updateDoc(doc(FirebaseService.db, 'workoutPlans', planId), {
-      exerciseList,
-    });
-  }
-
-  static async deleteExerciseInPlan(planId: string, exerciseList: WorkoutPlanTemplateExercise[]) {
-    // Firestore can not delete data of an array by index.
-    return await updateDoc(doc(FirebaseService.db, 'workoutPlans', planId), {
-      exerciseList,
-    });
+  static async updatePlan(
+    planId: string,
+    changes: { name?: string; exerciseList?: PlanExerciseInput[] },
+  ): Promise<WorkoutPlan> {
+    const { data } = await api.patch(`/api/workout-plans/${planId}`, changes);
+    return this.transPlanFromRawData(data);
   }
 
   static getPlanUpperLowerCoreText(upperLowerCoreList: UPPERLOWERCORE[]) {
@@ -177,21 +167,10 @@ export default class ExerciseService {
     };
   }
 
-  static transExerciseToRawData(exercise: CompleteExercise): WorkoutPlanTemplateExercise {
-    const { id, exerciseId, sets, reps } = exercise;
+  static transExerciseToRawData(exercise: CompleteExercise): PlanExerciseInput {
+    const { exerciseId, sets, reps } = exercise;
 
-    return { id, exerciseId, sets, reps };
-  }
-
-  static transPlanToRawData(data: WorkoutPlan): WorkoutPlanTemplate {
-    // To improve the clarity of database data.
-    const { id, name, exerciseList } = data;
-
-    return {
-      id,
-      name,
-      exerciseList: exerciseList.map((item) => this.transExerciseToRawData(item)),
-    };
+    return { exerciseId, sets, reps };
   }
 
   static getExerciseImageUrl(imageName: string): string {

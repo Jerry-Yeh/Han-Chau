@@ -8,35 +8,31 @@ import { level } from '~/static/exercise/dataType';
 
 import type { ExerciseListProps } from '.';
 import type { Exercise } from '~/static/exercise/data';
-import type { WorkoutPlanTemplateExercise } from '~/services/exercise';
+import type { CompleteExercise } from '~/services/exercise';
 
 import LogoMark from '~/assets/img/logo-mark.svg';
 
-const ExerciseList: React.FC<ExerciseListProps> = ({
+const ExerciseList = <T extends Exercise | CompleteExercise>({
   data,
   type,
   bleed = true,
   title = true,
   onClick,
   onControl,
-}: ExerciseListProps) => {
+}: ExerciseListProps<T>) => {
   const { t } = useTranslation('translation', { keyPrefix: 'exercise.add' });
 
   const capitalizeLanguage = useAppSelector((state) => state.language.capitalizeLanguage);
   const language = useAppSelector((state) => state.language.language);
 
-  const handleItemDescription = (
-    item: Exercise | (Exercise & WorkoutPlanTemplateExercise),
-  ): string => {
+  const handleItemDescription = (item: T): string => {
     switch (type) {
       case 'add':
         return `${level[item.level][language]} · ${ExerciseService.getExerciseMusclesText(
           item.muscles,
         )}`;
       case 'info':
-        return `${(item as Exercise & WorkoutPlanTemplateExercise).sets} sets·${
-          (item as Exercise & WorkoutPlanTemplateExercise).reps
-        } reps`;
+        return `${(item as CompleteExercise).sets} sets·${(item as CompleteExercise).reps} reps`;
       default:
         return '';
     }
@@ -70,8 +66,8 @@ const ExerciseList: React.FC<ExerciseListProps> = ({
           <HCListItem
             {...item}
             actionType={type}
-            onClick={() => onClick(item.id as number)}
-            onControl={() => onControl(item.id as number)}
+            onClick={() => onClick(item.id as T['id'])}
+            onControl={() => onControl(item.id as T['id'])}
           />
         )}
         bleed={bleed}

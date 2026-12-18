@@ -1,26 +1,22 @@
 import React, { Fragment, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useAppSelector, useAppDispatch } from '~/store/hook';
+import { useAppSelector } from '~/store/hook';
 
 import HCModal from '~/components/Modal';
 import HCSnackBar, { HandleSnackBar } from '~/components/SnackBar';
 import ExerciseService from '~/services/exercise';
 
-import useUrlPlan from '~/hooks/exercise/useUrlPlan';
-
 import type { DeleteExerciseProps } from '.';
 
 const DeleteExercise: React.FC<DeleteExerciseProps> = ({
   show,
+  plan,
   exercise,
   onClose,
   onConfirm,
 }: DeleteExerciseProps) => {
   const { t } = useTranslation('translation', { keyPrefix: 'exercise.setting' });
   const capitalizeLanguage = useAppSelector((state) => state.language.capitalizeLanguage);
-  const dispatch = useAppDispatch();
-
-  const [plan] = useUrlPlan();
   const snackBarRef = useRef<HandleSnackBar>(null);
 
   const handleCancelDelete = () => {
@@ -28,21 +24,12 @@ const DeleteExercise: React.FC<DeleteExerciseProps> = ({
   };
 
   const handleConfirmDelete = () => {
-    const exerciseList = [...plan.exerciseList];
-    const index = exerciseList.findIndex((item) => item.id === exercise.id);
-    exerciseList.splice(index, 1);
+    const exerciseList = plan.exerciseList
+      .filter((item) => item.id !== exercise.id)
+      .map((item) => ExerciseService.transExerciseToRawData(item));
 
-    ExerciseService.deleteExerciseInPlan(plan.id, exerciseList)
-      .then(() => {
-        dispatch({
-          type: 'exercise/setSelectedPlan',
-          payload: {
-            ...plan,
-            exerciseList,
-            ...ExerciseService.calculatePlan(exerciseList),
-          },
-        });
-
+    ExerciseService.updatePlan(plan.id, { exerciseList })
+      .then((updatedPlan) => {
         snackBarRef.current?.open({
           type: 'success',
           content: t('delete.snack-bar.success', {
@@ -50,7 +37,7 @@ const DeleteExercise: React.FC<DeleteExerciseProps> = ({
           }),
         });
 
-        onConfirm();
+        onConfirm(updatedPlan);
       })
       .catch(() => {
         snackBarRef.current?.open({
