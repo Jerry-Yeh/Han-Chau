@@ -183,7 +183,8 @@ You can experience the live demonstration of the component system through this <
 ├─ public/             # Public build (ignored by Git)
 ├─ storybook-static/   # Public build for Storybook (ignored by Git)
 │
-├─ .env                # Loaded environment variables in all cases
+├─ .env                # Loaded environment variables in all cases (ignored by Git)
+├─ .env.example        # Template for .env: copy it and fill in the values
 ├─ .env.d.ts           # Type definitions for environment variables
 ├─ .env.local          # Loaded environment variables in all cases (ignored by Git)
 ├─ .firebaserc         # Deployed Firebase project
