@@ -16,6 +16,7 @@ export interface AddExerciseProps {
   children?: React.ReactNode;
   isShow: boolean;
   type?: ADD_EXERCISE_TYPE;
+  planName?: string;
   onClose: () => void;
   onConfirm: (value: AddExerciseValue) => void;
 }

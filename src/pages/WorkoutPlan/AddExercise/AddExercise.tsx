@@ -185,6 +185,7 @@ const AddExercise: React.FC<AddExerciseProps> = (props: AddExerciseProps) => {
           show={isShowSetExercise}
           exercise={selectedExercise}
           action={SET_EXERCISE_ACTION.ADD}
+          planName={props.planName}
           onClose={handleCloseJoin}
           onConfirm={handleConfirmSetExercise}
           onPrevious={handleClickJoinPlanPrevious}

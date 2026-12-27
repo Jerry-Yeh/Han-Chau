@@ -9,12 +9,15 @@ import ExerciseFilter from '../components/ExerciseFilter';
 import Layout from '../components/Layout';
 import ExerciseDetail from '../components/ExerciseDetail';
 import SelectPlan from '../components/SelectPlan';
-import SetExercise, { SET_EXERCISE_ACTION } from '../components/SetExercise';
+import SetExercise, { SET_EXERCISE_ACTION, SetExerciseValue } from '../components/SetExercise';
+import HCSnackBar, { HandleSnackBar } from '~/components/SnackBar';
+import ExerciseService from '~/services/exercise';
 
 import useFilterExercise from '~/hooks/exercise/useFilterExercise';
+import usePlanList from '~/hooks/exercise/usePlanList';
 import useDisableBackgroundEvents from '~/hooks/utils/useDisableBackgroundEvent';
 
-import type { FilterType } from '~/pages/WorkoutPlan/interface';
+import type { FilterType, WorkoutPlan } from '~/pages/WorkoutPlan/interface';
 import type { Exercise } from '~/static/exercise/data';
 
 const Exercises: React.FC = () => {
@@ -112,6 +115,8 @@ const Exercises: React.FC = () => {
 
   /** Selected plan */
   const [isShowSelectPlan, setShowSelectPlan] = useState(false);
+  const [planList, updatePlanList] = usePlanList();
+  const [selectedPlan, setSelectedPlan] = useState<WorkoutPlan>();
 
   const handleCloseSelectPlan = () => {
     setShowSelectPlan(false);
@@ -122,13 +127,15 @@ const Exercises: React.FC = () => {
     if (selectedExercise) navigate(`/workout-plan/exercises/${selectedExercise.id}`);
   };
 
-  const handleNextSelectPlan = () => {
+  const handleNextSelectPlan = (plan: WorkoutPlan) => {
+    setSelectedPlan(plan);
     setShowSelectPlan(false);
     setShowAddExercise(true);
   };
 
   /** Add to plan */
   const [isShowAddExercise, setShowAddExercise] = useState(false);
+  const snackBarRef = useRef<HandleSnackBar>(null);
 
   const handleCloseAddExercise = () => {
     setShowAddExercise(false);
@@ -140,9 +147,32 @@ const Exercises: React.FC = () => {
     setShowSelectPlan(true);
   };
 
-  const handleConfirmJoinPlan = () => {
+  const handleConfirmJoinPlan = async ({ sets, reps }: SetExerciseValue) => {
     setShowAddExercise(false);
     navigate('/workout-plan/exercises');
+
+    if (!selectedExercise || !selectedPlan) return;
+
+    try {
+      // exerciseList replaces the whole list, so append to the latest one, not the loaded planList.
+      const latestPlan = await ExerciseService.queryPlan(selectedPlan.id);
+      const exerciseList = latestPlan.exerciseList
+        .map(({ exerciseId, sets, reps }) => ({ exerciseId, sets, reps }))
+        .concat([{ exerciseId: selectedExercise.id, sets, reps }]);
+      await ExerciseService.updatePlan(selectedPlan.id, { exerciseList });
+    } catch {
+      snackBarRef.current?.open({
+        type: 'error',
+        content: t('plan.detail.snack-bar.error', { name: selectedPlan.name }),
+      });
+      return;
+    }
+
+    snackBarRef.current?.open({
+      type: 'success',
+      content: t('plan.detail.snack-bar.success', { name: selectedPlan.name }),
+    });
+    updatePlanList();
   };
 
   /** Disable background events */
@@ -196,6 +226,7 @@ const Exercises: React.FC = () => {
 
       <SelectPlan
         show={isShowSelectPlan}
+        planList={planList}
         onClose={handleCloseSelectPlan}
         onPrevious={handlePreviousSelectPlan}
         onNext={handleNextSelectPlan}
@@ -207,11 +238,13 @@ const Exercises: React.FC = () => {
           show={isShowAddExercise}
           exercise={selectedExercise}
           action={SET_EXERCISE_ACTION.ADD}
+          planName={selectedPlan?.name}
           onClose={handleCloseAddExercise}
           onPrevious={handleClickJoinPlanPrevious}
           onConfirm={handleConfirmJoinPlan}
         />
       )}
+      <HCSnackBar ref={snackBarRef} />
     </Layout>
   );
 };
