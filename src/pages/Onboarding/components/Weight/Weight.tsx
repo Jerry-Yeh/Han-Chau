@@ -19,7 +19,7 @@ const Weight: React.FC<Props> = ({ toNext }) => {
   const user = useAppSelector((state) => state.user.user);
 
   const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    dispatch(setUser({ weight: e.target.value }));
+    dispatch(setUser({ weight: +e.target.value }));
   };
 
   return (

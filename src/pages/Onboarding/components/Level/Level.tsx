@@ -41,7 +41,7 @@ const Level: React.FC<Props> = ({ toNext }) => {
   };
 
   return (
-    <Layout heading={t('onboarding.amount.heading')} subheading={t('onboarding.amount.subheading')}>
+    <Layout heading={t('onboarding.level.heading')} subheading={t('onboarding.level.subheading')}>
       <HCRadioGroup className='mb-3' value={user.level} onChange={onChangeHandler}>
         {list.map((item) => (
           <HCRadio {...item} key={item.label} />
