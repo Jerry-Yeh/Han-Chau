@@ -457,6 +457,7 @@ const PlanDetail: React.FC = () => {
       <AddExercise
         isShow={isShowAddExercise}
         type={ADD_EXERCISE_TYPE.PLAN}
+        planName={plan.name}
         onClose={handleCloseAddExercise}
         onConfirm={handleConfirmAddExercise}
       />
