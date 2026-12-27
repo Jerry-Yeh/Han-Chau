@@ -54,7 +54,7 @@ const Amount: React.FC<Props> = ({ toNext }) => {
   ];
 
   const onChangeHandler = (newValue: RadioValueType) => {
-    dispatch(setUser({ amount: +newValue }));
+    dispatch(setUser({ amount: newValue as AMOUNT }));
   };
 
   return (

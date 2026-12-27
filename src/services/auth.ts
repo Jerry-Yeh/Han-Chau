@@ -92,8 +92,9 @@ export default class AuthService {
   //   const userRecord = await auth.getUser(uid);
   // };
 
-  static saveUser = async (user: User) => {
-    await api.post('/api/users', user);
+  static saveUser = async (user: User): Promise<User> => {
+    const { data } = await api.post('/api/users', user);
+    return data;
   };
 
   static async queryUser(userId: string): Promise<User | null> {

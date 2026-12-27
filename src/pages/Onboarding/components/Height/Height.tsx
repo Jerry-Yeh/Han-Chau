@@ -19,7 +19,7 @@ const Height: React.FC<Props> = ({ toNext }) => {
   const user = useAppSelector((state) => state.user.user);
 
   const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
-    dispatch(setUser({ height: e.target.value }));
+    dispatch(setUser({ height: +e.target.value }));
   };
 
   return (
