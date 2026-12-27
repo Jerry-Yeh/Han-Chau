@@ -186,7 +186,7 @@ You can experience the live demonstration of the component system through this <
 ├─ .env                # Loaded environment variables in all cases (ignored by Git)
 ├─ .env.example        # Template for .env: copy it and fill in the values
 ├─ .env.d.ts           # Type definitions for environment variables
-├─ .env.local          # Loaded environment variables in all cases (ignored by Git)
+├─ .env.development.local # Overrides .env in `npm run dev` only (ignored by Git)
 ├─ .firebaserc         # Deployed Firebase project
 ├─ firebase.json       # Deployed Firebase files and folders
 ├─ .gitignore          # List of files and folders not tracked by Git
