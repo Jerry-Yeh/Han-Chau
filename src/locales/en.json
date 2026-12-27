@@ -3,6 +3,7 @@
   "tag": "Tag",
   "skip": "Skip",
   "next-step": "Next Step",
+  "query-user-error": "We couldn't load your data. Please reload the page and try again.",
   "welcome": {
     "landing": {
       "carousel": [

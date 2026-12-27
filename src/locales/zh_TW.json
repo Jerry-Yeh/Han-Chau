@@ -2,6 +2,7 @@
   "tag": "標籤",
   "skip": "跳過",
   "next-step": "下一步",
+  "query-user-error": "無法取得你的資料，請重新整理頁面再試一次",
   "welcome": {
     "slogan": "少年袂曉想，食老漢草毋成樣",
     "landing": {

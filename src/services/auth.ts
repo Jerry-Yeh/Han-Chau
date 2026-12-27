@@ -1,3 +1,4 @@
+import { isAxiosError } from 'axios';
 import {
   GoogleAuthProvider,
   FacebookAuthProvider,
@@ -97,7 +98,13 @@ export default class AuthService {
   };
 
   static async queryUser(userId: string): Promise<User | null> {
-    const { data } = await api.get(`/api/users/${userId}`).catch(() => ({ data: null }));
-    return data;
+    try {
+      const { data } = await api.get(`/api/users/${userId}`);
+      return data;
+    } catch (error) {
+      // Only a 404 means a new user; other failures must not look like one.
+      if (isAxiosError(error) && error.response?.status === 404) return null;
+      throw error;
+    }
   }
 }
