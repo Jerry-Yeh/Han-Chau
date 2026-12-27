@@ -52,8 +52,9 @@ const AddRecord: React.FC<AddRecordProps> = () => {
 
     setRecord({
       ...record,
-      exerciseList: plan.exerciseList.map((item) => {
-        const { id, exerciseId, sets, reps } = item;
+      // A Workout Record is an independent snapshot (ADR-0001): don't reuse Plan Exercise ids.
+      exerciseList: plan.exerciseList.map((item, index) => {
+        const { exerciseId, sets, reps } = item;
         const recordSets: WorkoutRecordExerciseSetData[] = Array(sets)
           .fill(null)
           .map(() => ({
@@ -62,7 +63,7 @@ const AddRecord: React.FC<AddRecordProps> = () => {
             id: uuidv4(),
           }));
 
-        return { id, exerciseId, sets: recordSets };
+        return { id: index, exerciseId, sets: recordSets };
       }),
     });
 

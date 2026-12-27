@@ -4,8 +4,7 @@ import { GENDER, AMOUNT } from '~/enums/user';
 import { LEVEL, CHALLENGE, CHALLENGEWEIGHTED, CHALLENGERANGE } from '~/enums/exercise';
 
 import type { User } from '~/typings/user';
-import type { Exercise } from '~/static/exercise/data';
-import type { WorkoutPlanTemplateExercise } from './exercise';
+import type { CompleteExercise } from './exercise';
 
 const getAge = (birth: number): number => {
   return dayjs(Date.now()).diff(birth, 'year');
@@ -46,9 +45,7 @@ export const getTDEE = (user: User): number | null => {
   }
 };
 
-export const getPlanChallenge = (
-  exerciseList: Array<Exercise & WorkoutPlanTemplateExercise>,
-): CHALLENGE => {
+export const getPlanChallenge = (exerciseList: CompleteExercise[]): CHALLENGE => {
   if (exerciseList.length === 0) return 0;
 
   let beginner = 0;

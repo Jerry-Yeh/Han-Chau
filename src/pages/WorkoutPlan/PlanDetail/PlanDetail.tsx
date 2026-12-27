@@ -27,6 +27,7 @@ import useDisableBackgroundEvents from '~/hooks/utils/useDisableBackgroundEvent'
 import usePlanList from '~/hooks/exercise/usePlanList';
 
 import type { CompleteExercise } from '~/services/exercise';
+import type { WorkoutPlan } from '../interface';
 
 import ArrowLeft from '~/assets/img/heroicons/mini/arrow-left';
 import EllipsisVertical from '~/assets/img/heroicons/mini/ellipsis-vertical';
@@ -58,7 +59,7 @@ const PlanDetail: React.FC = () => {
   /** Content */
   const [selectedExercise, setSelectedExercise] = useState<CompleteExercise>();
 
-  const handleSelectedExercise = (id: number) => {
+  const handleSelectedExercise = (id: string) => {
     const data = plan.exerciseList.find((exercise) => exercise.id === id);
 
     if (data) {
@@ -66,7 +67,7 @@ const PlanDetail: React.FC = () => {
     }
   };
 
-  const handleClickExercise = (id: number) => {
+  const handleClickExercise = (id: string) => {
     const data = plan.exerciseList.find((exercise) => exercise.id === id);
 
     handleSelectedExercise(id);
@@ -75,7 +76,7 @@ const PlanDetail: React.FC = () => {
     }
   };
 
-  const handleControlExercise = (id: number) => {
+  const handleControlExercise = (id: string) => {
     handleSelectedExercise(id);
     setShowExerciseSetting(true);
   };
@@ -110,7 +111,7 @@ const PlanDetail: React.FC = () => {
   }, [plan.name]);
 
   const handleEditName = async () => {
-    await ExerciseService.updatePlan(plan.id as string, { name: newName });
+    setPlan(await ExerciseService.updatePlan(plan.id, { name: newName }));
     setShowEditName(false);
   };
 
@@ -149,20 +150,14 @@ const PlanDetail: React.FC = () => {
     setShowAddExercise(false);
   };
 
-  const handleConfirmAddExercise = (data: AddExerciseValue) => {
-    const rawExerciseList = ExerciseService.transPlanToRawData(plan).exerciseList.concat([data]);
+  const handleConfirmAddExercise = ({ exerciseId, sets, reps }: AddExerciseValue) => {
+    const exerciseList = plan.exerciseList
+      .map((item) => ExerciseService.transExerciseToRawData(item))
+      .concat([{ exerciseId, sets, reps }]);
 
-    ExerciseService.addExerciseToPlan(plan.id, rawExerciseList)
-      .then(() => {
-        const newExerciseList = plan.exerciseList.concat([
-          ExerciseService.transExerciseFromRawData(data),
-        ]);
-
-        setPlan((prev) => ({
-          ...prev,
-          exerciseList: newExerciseList,
-          ...ExerciseService.calculatePlan(newExerciseList),
-        }));
+    ExerciseService.updatePlan(plan.id, { exerciseList })
+      .then((updatedPlan) => {
+        setPlan(updatedPlan);
 
         snackBarRef.current?.open({
           type: 'success',
@@ -209,7 +204,7 @@ const PlanDetail: React.FC = () => {
 
   useEffect(() => {
     if (exerciseId) {
-      const exercise = plan.exerciseList.find((item) => item.id === +exerciseId);
+      const exercise = plan.exerciseList.find((item) => item.id === exerciseId);
 
       if (exercise) {
         setSelectedExercise(exercise);
@@ -238,17 +233,12 @@ const PlanDetail: React.FC = () => {
 
   const handleConfirmEditExercise = async (value: SetExerciseValue) => {
     if (selectedExercise) {
-      const newExerciseList = plan.exerciseList.map((item) =>
-        item.id === selectedExercise.id ? { ...item, sets: value.sets, reps: value.reps } : item,
+      const exerciseList = plan.exerciseList.map((item) =>
+        ExerciseService.transExerciseToRawData(
+          item.id === selectedExercise.id ? { ...item, sets: value.sets, reps: value.reps } : item,
+        ),
       );
-      await ExerciseService.updatePlan(plan.id as string, { exerciseList: newExerciseList }).then(
-        () => {
-          setPlan((preState) => ({
-            ...preState,
-            exerciseList: newExerciseList,
-          }));
-        },
-      );
+      setPlan(await ExerciseService.updatePlan(plan.id, { exerciseList }));
     }
 
     setShowEditExercise(false);
@@ -271,7 +261,8 @@ const PlanDetail: React.FC = () => {
     setShowDeleteExercise(false);
   };
 
-  const handleConfirmDeleteExercise = () => {
+  const handleConfirmDeleteExercise = (updatedPlan: WorkoutPlan) => {
+    setPlan(updatedPlan);
     setShowDeleteExercise(false);
     updatePlanList();
   };
@@ -437,7 +428,7 @@ const PlanDetail: React.FC = () => {
       />
 
       {/* Edit Exercise */}
-      {/* {selectedExercise && (
+      {selectedExercise && (
         <SetExercise
           show={isShowEditExercise}
           exercise={selectedExercise}
@@ -449,12 +440,13 @@ const PlanDetail: React.FC = () => {
           onConfirm={handleConfirmEditExercise}
           onPrevious={handlePreviousEditExercise}
         />
-      )} */}
+      )}
 
       {/* Delete Exercise */}
       {selectedExercise && (
         <DeleteExercise
           show={isShowDeleteExercise}
+          plan={plan}
           exercise={selectedExercise}
           onClose={handleCloseDeleteExercise}
           onConfirm={handleConfirmDeleteExercise}
